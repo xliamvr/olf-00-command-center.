@@ -1,0 +1,572 @@
+/* ==========================================================================
+   OLYMPUS FORGE AUTONOMOUS SYSTEMS (OLF-00)
+   Tahap 1 — Design Tokens, 3 Realm Skins & UI Shell Styles
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-serif-body: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Type Scale */
+  --fs-hero: 1.5rem;      /* ~24px */
+  --fs-page: 1.3125rem;   /* ~21px */
+  --fs-card: 1.03125rem;  /* ~16.5px */
+  --fs-body: 0.875rem;    /* ~14px */
+  --fs-status: 0.71875rem;/* ~11.5px */
+  --fs-meta: 0.6875rem;   /* ~11px */
+
+  /* Radii & Touch Targets */
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --radius-sm: 12px;
+  --touch-min: 44px;
+
+  /* Global Status Colors (Dikunci khusus untuk indikator status) */
+  --status-online-bg: rgba(22, 163, 74, 0.16);
+  --status-online-fg: #15803d;
+  --status-online-border: rgba(22, 163, 74, 0.36);
+
+  --status-paused-bg: rgba(217, 119, 6, 0.16);
+  --status-paused-fg: #b45309;
+  --status-paused-border: rgba(217, 119, 6, 0.36);
+
+  --status-error-bg: rgba(220, 38, 38, 0.16);
+  --status-error-fg: #b91c1c;
+  --status-error-border: rgba(220, 38, 38, 0.36);
+
+  /* Motion */
+  --motion-fast: 180ms;
+  --motion-theme: 260ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --parallax-y: 0px;
+}
+
+/* --------------------------------------------------------------------------
+   1. GOLD KINGDOM OF ASGARD (Mode Terang — Ivory/White 70-80% + Gold Accent)
+   -------------------------------------------------------------------------- */
+html[data-realm="gold"] {
+  --bg-primary: #F8F7F2;
+  --bg-secondary: #FFFFFF;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass-strong: rgba(255, 255, 255, 0.9);
+  --text-primary: #24232A;
+  --text-muted: #5C5968;
+  --accent-primary: #B89550;
+  --accent-soft: rgba(184, 149, 80, 0.16);
+  --border-subtle: rgba(184, 149, 80, 0.28);
+  --rim-glow: 0 10px 28px rgba(36, 35, 42, 0.08);
+  --bg-gradient:
+    radial-gradient(circle at 80% 10%, rgba(184, 149, 80, 0.22), transparent 45%),
+    linear-gradient(180deg, #F8F7F2 0%, #EFECE2 100%);
+  --overlay-tint: rgba(248, 247, 242, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   2. PURPLE KINGDOM OF ASGARD (Royal Purple ±70% + Lavender/Violet)
+   -------------------------------------------------------------------------- */
+html[data-realm="purple"] {
+  --bg-primary: #241538;
+  --bg-secondary: #392052;
+  --surface-glass: rgba(57, 32, 82, 0.72);
+  --surface-glass-strong: rgba(57, 32, 82, 0.88);
+  --text-primary: #F7F3FF;
+  --text-muted: #C8B4E8;
+  --accent-primary: #C8B4E8;
+  --accent-soft: rgba(128, 86, 184, 0.28);
+  --border-subtle: rgba(200, 180, 232, 0.28);
+  --rim-glow: 0 12px 30px rgba(13, 6, 24, 0.38);
+  --bg-gradient:
+    radial-gradient(circle at 50% 8%, rgba(128, 86, 184, 0.36), transparent 55%),
+    linear-gradient(180deg, #241538 0%, #190D29 100%);
+  --overlay-tint: rgba(36, 21, 56, 0.52);
+
+  --status-online-fg: #4ade80;
+  --status-paused-fg: #fbbf24;
+  --status-error-fg: #f87171;
+}
+
+/* --------------------------------------------------------------------------
+   3. TARTARUS OBSIDIAN (Mode Gelap — Obsidian/Charcoal 85-90% + Rim Violet)
+   -------------------------------------------------------------------------- */
+html[data-realm="tartarus"] {
+  --bg-primary: #08090D;
+  --bg-secondary: #111116;
+  --surface-glass: rgba(17, 17, 22, 0.82);
+  --surface-glass-strong: rgba(17, 17, 22, 0.94);
+  --text-primary: #EDEBF2;
+  --text-muted: #9C99AA;
+  --accent-primary: #8056B8;
+  --accent-soft: rgba(128, 86, 184, 0.2);
+  --border-subtle: rgba(128, 86, 184, 0.34);
+  --rim-glow: 0 0 0 1px rgba(128, 86, 184, 0.24), 0 14px 32px rgba(0, 0, 0, 0.65);
+  --bg-gradient:
+    radial-gradient(circle at 50% 0%, rgba(128, 86, 184, 0.16), transparent 50%),
+    linear-gradient(180deg, #08090D 0%, #111116 100%);
+  --overlay-tint: rgba(8, 9, 13, 0.65);
+
+  --status-online-fg: #4ade80;
+  --status-paused-fg: #fbbf24;
+  --status-error-fg: #f87171;
+}
+
+/* --------------------------------------------------------------------------
+   BASE & PARALLAX BACKDROP
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--motion-theme) var(--ease-out),
+    color var(--motion-theme) var(--ease-out);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.realm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.realm-bg-image {
+  position: absolute;
+  inset: -28px;
+  background-image: var(--bg-gradient);
+  transform: translate3d(0, var(--parallax-y), 0);
+  transition: background var(--motion-theme) var(--ease-out);
+  will-change: transform;
+}
+
+.realm-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-tint);
+  transition: background var(--motion-theme) var(--ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   APP SHELL & TOP APP BAR
+   -------------------------------------------------------------------------- */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 14px 16px 104px;
+}
+
+.glass-surface {
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--rim-glow);
+  transition:
+    background var(--motion-theme) var(--ease-out),
+    border-color var(--motion-theme) var(--ease-out),
+    box-shadow var(--motion-theme) var(--ease-out);
+}
+
+.app-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-card);
+}
+
+.app-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.emblem-btn {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  cursor: pointer;
+}
+
+.olf-emblem {
+  width: 24px;
+  height: 24px;
+}
+
+.app-bar-title-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.repo-badge {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 2px;
+  padding: 2px 7px;
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--accent-soft);
+}
+
+.icon-btn {
+  position: relative;
+  width: var(--touch-min);
+  height: var(--touch-min);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.notif-dot {
+  position: absolute;
+  top: 10px;
+  right: 11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+}
+
+/* --------------------------------------------------------------------------
+   MAIN VIEWPORT & SCREEN SWITCHING
+   -------------------------------------------------------------------------- */
+.main-viewport {
+  margin-top: 14px;
+}
+
+.screen-view {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.screen-view.is-active {
+  display: flex;
+  animation: screenFade var(--motion-fast) var(--ease-out);
+}
+
+@keyframes screenFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   REALM THEME SWITCHER (PILL SELECTOR)
+   -------------------------------------------------------------------------- */
+.realm-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+}
+
+.realm-pill {
+  min-height: var(--touch-min);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--fs-status);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out);
+}
+
+.realm-pill.is-active {
+  background: var(--accent-primary);
+  color: #141218;
+}
+
+html[data-realm="tartarus"] .realm-pill.is-active,
+html[data-realm="purple"] .realm-pill.is-active {
+  color: #FFFFFF;
+  box-shadow: 0 0 16px rgba(128, 86, 184, 0.45);
+}
+
+.realm-banner-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+}
+
+.realm-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+}
+
+.realm-desc {
+  margin: 2px 0 0;
+  font-size: var(--fs-meta);
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   GLASS CARDS, STATUS PILLS & BUTTONS
+   -------------------------------------------------------------------------- */
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: var(--rim-glow);
+  transition:
+    background var(--motion-theme) var(--ease-out),
+    border-color var(--motion-theme) var(--ease-out);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.meta-label,
+.meta-code {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.card-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: var(--fs-card);
+  font-weight: 700;
+}
+
+.card-body {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--text-muted);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-status);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 1px solid transparent;
+}
+
+.status-online {
+  background: var(--status-online-bg);
+  color: var(--status-online-fg);
+  border-color: var(--status-online-border);
+}
+
+.status-paused,
+.status-review {
+  background: var(--status-paused-bg);
+  color: var(--status-paused-fg);
+  border-color: var(--status-paused-border);
+}
+
+.subscreen-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-btn,
+.ghost-btn {
+  min-height: var(--touch-min);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-glass-strong);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--fs-status);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghost-btn {
+  margin-top: 12px;
+}
+
+.profile-realm-box {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toggle-row {
+  margin-top: 14px;
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--fs-body);
+  cursor: pointer;
+}
+
+.app-footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   L3: FIXED IOS BOTTOM DOCK
+   -------------------------------------------------------------------------- */
+.ios-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 30;
+  width: min(448px, calc(100vw - 24px));
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 6px 8px 4px;
+  border-radius: 26px;
+}
+
+.dock-item {
+  min-height: var(--touch-min);
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition:
+    background var(--motion-fast) var(--ease-out),
+    color var(--motion-fast) var(--ease-out);
+}
+
+.dock-item.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.dock-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.dock-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.ios-home-indicator {
+  grid-column: 1 / -1;
+  width: 112px;
+  height: 4px;
+  margin: 4px auto 2px;
+  border-radius: var(--radius-pill);
+  background: var(--text-muted);
+  opacity: 0.45;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .realm-bg-image {
+    transform: none !important;
+  }
+  .screen-view.is-active {
+    animation: none;
+  }
+}
