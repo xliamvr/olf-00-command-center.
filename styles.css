@@ -1,119 +1,130 @@
-/* ==========================================================================
+here/* ==========================================================================
    OLYMPUS FORGE AUTONOMOUS SYSTEMS (OLF-00)
-   Tahap 1 — Design Tokens, 3 Realm Skins & UI Shell Styles
+   Tahap 1 (Revisi Visual) — Design Tokens, 3 Realm Skins & UI Shell Styles
    ========================================================================== */
 
 :root {
   /* Typography */
   --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-  --font-serif-body: 'Cormorant Garamond', Georgia, serif;
+  --font-serif-italic: 'Cormorant Garamond', Georgia, serif;
   --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 
   /* Type Scale */
-  --fs-hero: 1.5rem;      /* ~24px */
-  --fs-page: 1.3125rem;   /* ~21px */
-  --fs-card: 1.03125rem;  /* ~16.5px */
-  --fs-body: 0.875rem;    /* ~14px */
-  --fs-status: 0.71875rem;/* ~11.5px */
-  --fs-meta: 0.6875rem;   /* ~11px */
+  --fs-hero: 1.5rem;       /* 24px */
+  --fs-page: 1.3125rem;    /* 21px */
+  --fs-card: 1.03125rem;   /* 16.5px */
+  --fs-body: 0.84375rem;   /* 13.5px */
+  --fs-status: 0.6875rem;  /* 11px */
+  --fs-meta: 0.65625rem;   /* 10.5px */
 
   /* Radii & Touch Targets */
   --radius-card: 20px;
+  --radius-card-sm: 18px;
   --radius-pill: 999px;
-  --radius-sm: 12px;
   --touch-min: 44px;
 
-  /* Global Status Colors (Dikunci khusus untuk indikator status) */
-  --status-online-bg: rgba(22, 163, 74, 0.16);
+  /* Global Status Colors (Dikunci khusus indikator status) */
+  --status-online-bg: rgba(34, 197, 94, 0.16);
   --status-online-fg: #15803d;
-  --status-online-border: rgba(22, 163, 74, 0.36);
+  --status-online-border: rgba(34, 197, 94, 0.35);
 
   --status-paused-bg: rgba(217, 119, 6, 0.16);
   --status-paused-fg: #b45309;
-  --status-paused-border: rgba(217, 119, 6, 0.36);
+  --status-paused-border: rgba(217, 119, 6, 0.35);
 
-  --status-error-bg: rgba(220, 38, 38, 0.16);
-  --status-error-fg: #b91c1c;
-  --status-error-border: rgba(220, 38, 38, 0.36);
+  --status-review-bg: rgba(120, 113, 108, 0.16);
+  --status-review-fg: #57534e;
+  --status-review-border: rgba(120, 113, 108, 0.32);
 
   /* Motion */
   --motion-fast: 180ms;
-  --motion-theme: 260ms;
+  --motion-theme: 280ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --parallax-y: 0px;
 }
 
 /* --------------------------------------------------------------------------
-   1. GOLD KINGDOM OF ASGARD (Mode Terang — Ivory/White 70-80% + Gold Accent)
+   1. GOLD KINGDOM OF ASGARD (Ivory/White + Gold Accent)
    -------------------------------------------------------------------------- */
 html[data-realm="gold"] {
   --bg-primary: #F8F7F2;
   --bg-secondary: #FFFFFF;
-  --surface-glass: rgba(255, 255, 255, 0.78);
-  --surface-glass-strong: rgba(255, 255, 255, 0.9);
+  --surface-glass: rgba(255, 255, 255, 0.84);
+  --surface-glass-strong: rgba(255, 255, 255, 0.95);
   --text-primary: #24232A;
   --text-muted: #5C5968;
   --accent-primary: #B89550;
-  --accent-soft: rgba(184, 149, 80, 0.16);
-  --border-subtle: rgba(184, 149, 80, 0.28);
-  --rim-glow: 0 10px 28px rgba(36, 35, 42, 0.08);
+  --accent-secondary: #8F6F32;
+  --accent-soft: rgba(184, 149, 80, 0.18);
+  --border-subtle: rgba(184, 149, 80, 0.32);
+  --card-top-rim: linear-gradient(90deg, rgba(184, 149, 80, 0.65), rgba(212, 175, 55, 0.25));
+  --rim-glow: 0 10px 26px rgba(36, 35, 42, 0.08);
+  --pill-active-fg: #FFFFFF;
   --bg-gradient:
-    radial-gradient(circle at 80% 10%, rgba(184, 149, 80, 0.22), transparent 45%),
-    linear-gradient(180deg, #F8F7F2 0%, #EFECE2 100%);
-  --overlay-tint: rgba(248, 247, 242, 0.55);
+    radial-gradient(circle at 82% 14%, rgba(235, 198, 120, 0.45), transparent 45%),
+    radial-gradient(circle at 18% 25%, rgba(184, 149, 80, 0.22), transparent 50%),
+    linear-gradient(180deg, #FBF9F3 0%, #EFECE1 58%, #E6DFC8 100%);
+  --overlay-tint: rgba(255, 252, 244, 0.35);
 }
 
 /* --------------------------------------------------------------------------
-   2. PURPLE KINGDOM OF ASGARD (Royal Purple ±70% + Lavender/Violet)
+   2. PURPLE KINGDOM OF ASGARD (Royal Purple + Lavender/Violet)
    -------------------------------------------------------------------------- */
 html[data-realm="purple"] {
   --bg-primary: #241538;
   --bg-secondary: #392052;
-  --surface-glass: rgba(57, 32, 82, 0.72);
-  --surface-glass-strong: rgba(57, 32, 82, 0.88);
-  --text-primary: #F7F3FF;
+  --surface-glass: rgba(57, 32, 82, 0.76);
+  --surface-glass-strong: rgba(57, 32, 82, 0.92);
+  --text-primary: #F8F5FF;
   --text-muted: #C8B4E8;
   --accent-primary: #C8B4E8;
-  --accent-soft: rgba(128, 86, 184, 0.28);
-  --border-subtle: rgba(200, 180, 232, 0.28);
-  --rim-glow: 0 12px 30px rgba(13, 6, 24, 0.38);
+  --accent-secondary: #8056B8;
+  --accent-soft: rgba(128, 86, 184, 0.3);
+  --border-subtle: rgba(200, 180, 232, 0.3);
+  --card-top-rim: linear-gradient(90deg, rgba(200, 180, 232, 0.65), rgba(128, 86, 184, 0.3));
+  --rim-glow: 0 12px 28px rgba(13, 6, 24, 0.42);
+  --pill-active-fg: #FFFFFF;
   --bg-gradient:
-    radial-gradient(circle at 50% 8%, rgba(128, 86, 184, 0.36), transparent 55%),
-    linear-gradient(180deg, #241538 0%, #190D29 100%);
-  --overlay-tint: rgba(36, 21, 56, 0.52);
+    radial-gradient(circle at 50% 10%, rgba(128, 86, 184, 0.48), transparent 52%),
+    radial-gradient(circle at 80% 75%, rgba(200, 180, 232, 0.16), transparent 45%),
+    linear-gradient(180deg, #2B1844 0%, #241538 55%, #160B24 100%);
+  --overlay-tint: rgba(24, 12, 42, 0.38);
 
   --status-online-fg: #4ade80;
   --status-paused-fg: #fbbf24;
-  --status-error-fg: #f87171;
+  --status-review-fg: #e5e7eb;
 }
 
 /* --------------------------------------------------------------------------
-   3. TARTARUS OBSIDIAN (Mode Gelap — Obsidian/Charcoal 85-90% + Rim Violet)
+   3. TARTARUS OBSIDIAN (Obsidian/Charcoal + Rim Violet)
    -------------------------------------------------------------------------- */
 html[data-realm="tartarus"] {
   --bg-primary: #08090D;
   --bg-secondary: #111116;
-  --surface-glass: rgba(17, 17, 22, 0.82);
-  --surface-glass-strong: rgba(17, 17, 22, 0.94);
+  --surface-glass: rgba(17, 17, 22, 0.86);
+  --surface-glass-strong: rgba(17, 17, 22, 0.96);
   --text-primary: #EDEBF2;
-  --text-muted: #9C99AA;
+  --text-muted: #9D99AD;
   --accent-primary: #8056B8;
-  --accent-soft: rgba(128, 86, 184, 0.2);
+  --accent-secondary: #B89550;
+  --accent-soft: rgba(128, 86, 184, 0.22);
   --border-subtle: rgba(128, 86, 184, 0.34);
-  --rim-glow: 0 0 0 1px rgba(128, 86, 184, 0.24), 0 14px 32px rgba(0, 0, 0, 0.65);
+  --card-top-rim: linear-gradient(90deg, rgba(128, 86, 184, 0.75), rgba(184, 149, 80, 0.22));
+  --rim-glow: 0 0 0 1px rgba(128, 86, 184, 0.24), 0 14px 32px rgba(0, 0, 0, 0.72);
+  --pill-active-fg: #FFFFFF;
   --bg-gradient:
-    radial-gradient(circle at 50% 0%, rgba(128, 86, 184, 0.16), transparent 50%),
-    linear-gradient(180deg, #08090D 0%, #111116 100%);
-  --overlay-tint: rgba(8, 9, 13, 0.65);
+    radial-gradient(circle at 50% 4%, rgba(128, 86, 184, 0.24), transparent 48%),
+    linear-gradient(180deg, #0B0D14 0%, #08090D 52%, #111116 100%);
+  --overlay-tint: rgba(6, 7, 11, 0.55);
 
   --status-online-fg: #4ade80;
   --status-paused-fg: #fbbf24;
-  --status-error-fg: #f87171;
+  --status-review-fg: #d4d4d8;
 }
 
 /* --------------------------------------------------------------------------
-   BASE & PARALLAX BACKDROP
+   BASE & L0 PARALLAX BACKDROP
    -------------------------------------------------------------------------- */
 *,
 *::before,
@@ -130,7 +141,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-ui);
   font-size: var(--fs-body);
-  line-height: 1.5;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   transition:
     background-color var(--motion-theme) var(--ease-out),
@@ -159,6 +170,16 @@ body {
   will-change: transform;
 }
 
+/* Aksen garis arsitektural halus di latar belakang */
+.realm-bg-image::after {
+  content: '';
+  position: absolute;
+  inset: 12% 6%;
+  border: 1px solid var(--border-subtle);
+  border-radius: 36px;
+  opacity: 0.45;
+}
+
 .realm-bg-overlay {
   position: absolute;
   inset: 0;
@@ -172,16 +193,16 @@ body {
 .app-shell {
   position: relative;
   z-index: 1;
-  max-width: 480px;
+  max-width: 460px;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 14px 16px 104px;
+  padding: 12px 14px 104px;
 }
 
 .glass-surface {
   background: var(--surface-glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--rim-glow);
   transition:
@@ -197,34 +218,34 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: var(--radius-card);
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 22px;
 }
 
 .app-bar-left {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   min-width: 0;
 }
 
 .emblem-btn {
-  width: var(--touch-min);
-  height: var(--touch-min);
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 14px;
-  border: 1px solid var(--border-subtle);
-  background: var(--accent-soft);
-  color: var(--accent-primary);
+  border: 1px solid rgba(184, 149, 80, 0.45);
+  background: linear-gradient(145deg, #1b1528, #0c0a12);
+  color: #e4c478;
   cursor: pointer;
 }
 
 .olf-emblem {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
 }
 
 .app-bar-title-group {
@@ -236,21 +257,28 @@ body {
 .app-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.96875rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
+  color: var(--accent-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+html[data-realm="purple"] .app-title,
+html[data-realm="tartarus"] .app-title {
+  color: var(--text-primary);
 }
 
 .repo-badge {
   display: inline-block;
   width: fit-content;
   margin-top: 2px;
-  padding: 2px 7px;
+  padding: 2px 8px;
   font-size: 0.625rem;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
@@ -265,7 +293,7 @@ body {
   display: grid;
   place-items: center;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid transparent;
   background: transparent;
   color: var(--text-primary);
   cursor: pointer;
@@ -284,19 +312,20 @@ body {
   height: 8px;
   border-radius: 50%;
   background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
 }
 
 /* --------------------------------------------------------------------------
    MAIN VIEWPORT & SCREEN SWITCHING
    -------------------------------------------------------------------------- */
 .main-viewport {
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .screen-view {
   display: none;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .screen-view.is-active {
@@ -307,7 +336,7 @@ body {
 @keyframes screenFade {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -321,8 +350,8 @@ body {
 .realm-switcher {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  padding: 5px;
+  gap: 4px;
+  padding: 4px;
   border-radius: var(--radius-pill);
 }
 
@@ -335,71 +364,396 @@ body {
   font-family: var(--font-ui);
   font-size: var(--fs-status);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   cursor: pointer;
   transition:
     background var(--motion-fast) var(--ease-out),
     color var(--motion-fast) var(--ease-out),
-    transform var(--motion-fast) var(--ease-out);
+    box-shadow var(--motion-fast) var(--ease-out);
 }
 
 .realm-pill.is-active {
   background: var(--accent-primary);
-  color: #141218;
+  color: var(--pill-active-fg);
 }
 
-html[data-realm="tartarus"] .realm-pill.is-active,
-html[data-realm="purple"] .realm-pill.is-active {
-  color: #FFFFFF;
-  box-shadow: 0 0 16px rgba(128, 86, 184, 0.45);
-}
-
-.realm-banner-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: var(--radius-card);
-}
-
-.realm-kicker {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--accent-primary);
-}
-
-.realm-desc {
-  margin: 2px 0 0;
-  font-size: var(--fs-meta);
-  color: var(--text-muted);
+html[data-realm="tartarus"] .realm-pill.is-active {
+  background: rgba(128, 86, 184, 0.35);
+  border: 1px solid rgba(128, 86, 184, 0.75);
+  box-shadow: 0 0 18px rgba(128, 86, 184, 0.45);
 }
 
 /* --------------------------------------------------------------------------
-   GLASS CARDS, STATUS PILLS & BUTTONS
+   GLASS CARDS, RULER CARD & DIVISION GRID
    -------------------------------------------------------------------------- */
 .glass-card {
+  position: relative;
+  overflow: hidden;
   background: var(--surface-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
-  padding: 16px;
+  padding: 14px;
   box-shadow: var(--rim-glow);
   transition:
     background var(--motion-theme) var(--ease-out),
     border-color var(--motion-theme) var(--ease-out);
 }
 
-.card-header {
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--card-top-rim);
+  opacity: 0.85;
+}
+
+.ruler-card {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+}
+
+.ruler-portrait-frame {
+  position: relative;
+  height: 158px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(circle at 50% 25%, rgba(250, 204, 21, 0.35), transparent 55%),
+    linear-gradient(160deg, #1a122b 0%, #09080f 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+}
+
+.ruler-halo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(250, 204, 21, 0.75);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+
+.ruler-sigil-svg {
+  width: 30px;
+  height: 30px;
+  color: #facc15;
+}
+
+.ruler-figure-label {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+}
+
+.ruler-figure-sub {
+  font-size: 0.625rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.ruler-meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ruler-role-kicker {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ruler-name {
+  margin: 0;
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--accent-primary);
+}
+
+html[data-realm="purple"] .ruler-name,
+html[data-realm="tartarus"] .ruler-name {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--text-primary);
+}
+
+.ruler-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.core-health-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.core-health-text {
+  font-size: 0.78125rem;
+  color: var(--text-primary);
+}
+
+.core-health-text strong {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.coo-line {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quick-approval-btn {
+  margin-top: 6px;
+  min-height: 44px;
+  width: 100%;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 0.71875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+html[data-realm="purple"] .quick-approval-btn {
+  background: linear-gradient(90deg, #8056B8, #69419E);
+}
+
+html[data-realm="tartarus"] .quick-approval-btn {
+  background: rgba(128, 86, 184, 0.25);
+  border: 1px solid rgba(128, 86, 184, 0.65);
+}
+
+.approval-badge-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* 2x2 Grid Unit Divisi */
+.units-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.unit-card {
+  padding: 12px;
+  border-radius: var(--radius-card-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.unit-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.unit-name-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.unit-name {
+  font-family: var(--font-display);
+  font-size: 0.84375rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.unit-name.apollo-italic {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-size: 0.96875rem;
+}
+
+.unit-sub {
+  margin: 0;
+  font-size: 0.71875rem;
+  color: var(--text-muted);
+}
+
+.unit-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.mini-pill-btn {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-glass-strong);
+  color: var(--text-primary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quota-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+  margin: 2px 0;
+}
+
+.quota-fill {
+  height: 100%;
+  width: 62%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #2A9DB0, #B89550);
+}
+
+/* Status Pills */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-online {
+  background: var(--status-online-bg);
+  color: var(--status-online-fg);
+  border-color: var(--status-online-border);
+}
+
+.status-paused {
+  background: var(--status-paused-bg);
+  color: var(--status-paused-fg);
+  border-color: var(--status-paused-border);
+}
+
+.status-review {
+  background: var(--status-review-bg);
+  color: var(--status-review-fg);
+  border-color: var(--status-review-border);
+}
+
+/* Activity Strip (Horizontal Scroll) */
+.activity-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.71875rem;
+  color: var(--text-muted);
+}
+
+.activity-scroll-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.activity-scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+.activity-item-card {
+  flex: 0 0 156px;
+  scroll-snap-align: start;
+  padding: 10px 12px;
+  border-radius: 16px;
+}
+
+.activity-title {
+  margin: 0 0 2px;
+  font-size: 0.78125rem;
+  font-weight: 700;
+}
+
+.activity-meta {
+  margin: 0;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+/* Sub-screens & Secondary Controls */
+.subscreen-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip-btn,
+.ghost-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-glass-strong);
+  color: var(--text-primary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghost-btn {
+  margin-top: 10px;
 }
 
 .meta-label,
@@ -412,7 +766,7 @@ html[data-realm="purple"] .realm-pill.is-active {
 }
 
 .card-title {
-  margin: 0 0 6px;
+  margin: 4px 0 6px;
   font-family: var(--font-display);
   font-size: var(--fs-card);
   font-weight: 700;
@@ -424,63 +778,15 @@ html[data-realm="purple"] .realm-pill.is-active {
   color: var(--text-muted);
 }
 
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-status);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  border: 1px solid transparent;
-}
-
-.status-online {
-  background: var(--status-online-bg);
-  color: var(--status-online-fg);
-  border-color: var(--status-online-border);
-}
-
-.status-paused,
-.status-review {
-  background: var(--status-paused-bg);
-  color: var(--status-paused-fg);
-  border-color: var(--status-paused-border);
-}
-
-.subscreen-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip-btn,
-.ghost-btn {
-  min-height: var(--touch-min);
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-glass-strong);
-  color: var(--text-primary);
-  font-family: var(--font-ui);
-  font-size: var(--fs-status);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.ghost-btn {
-  margin-top: 12px;
-}
-
 .profile-realm-box {
-  margin-top: 14px;
+  margin-top: 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .toggle-row {
-  margin-top: 14px;
+  margin-top: 12px;
   min-height: var(--touch-min);
   display: flex;
   align-items: center;
@@ -493,12 +799,15 @@ html[data-realm="purple"] .realm-pill.is-active {
 }
 
 .app-footer {
-  margin-top: 20px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
   text-align: center;
   font-size: 0.625rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
-  opacity: 0.85;
 }
 
 /* --------------------------------------------------------------------------
@@ -510,12 +819,12 @@ html[data-realm="purple"] .realm-pill.is-active {
   bottom: 10px;
   transform: translateX(-50%);
   z-index: 30;
-  width: min(448px, calc(100vw - 24px));
+  width: min(432px, calc(100vw - 24px));
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
+  gap: 2px;
   padding: 6px 8px 4px;
-  border-radius: 26px;
+  border-radius: 28px;
 }
 
 .dock-item {
@@ -530,14 +839,18 @@ html[data-realm="purple"] .realm-pill.is-active {
   justify-content: center;
   gap: 2px;
   cursor: pointer;
-  transition:
-    background var(--motion-fast) var(--ease-out),
-    color var(--motion-fast) var(--ease-out);
 }
 
 .dock-item.is-active {
   background: var(--accent-soft);
   color: var(--accent-primary);
+  font-weight: 700;
+}
+
+html[data-realm="tartarus"] .dock-item.is-active {
+  background: rgba(128, 86, 184, 0.24);
+  color: #d8c7f5;
+  box-shadow: 0 0 14px rgba(128, 86, 184, 0.35);
 }
 
 .dock-icon {
@@ -561,7 +874,6 @@ html[data-realm="purple"] .realm-pill.is-active {
   opacity: 0.45;
 }
 
-/* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   .realm-bg-image {
     transform: none !important;
