@@ -1,177 +1,232 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="gold">
-<head>
-<meta charset="utf-8">
+<html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F8F7F2" id="meta-theme">
-<title>Olympus Forge • Command Center (OLF-00)</title>
-<link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@1,700&family=Anton&family=Uncial+Antiqua&family=Marcellus&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<!-- sprite ikon -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
-    <symbol id="i-divisi" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
-    <symbol id="i-kas" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></symbol>
-    <symbol id="i-sop" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/></symbol>
-    <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
-    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
-    <symbol id="i-ares" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M12 7v10M9 10h6"/></symbol>
-    <symbol id="i-apollo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
-    <symbol id="i-odin" viewBox="0 0 24 24"><path d="M8 3v18M8 7l8 5-8 5"/><path d="M16 4v4"/></symbol>
-    <symbol id="i-plutus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M9 9.5h4.2a1.9 1.9 0 0 1 0 3.8H10.8a1.9 1.9 0 0 0 0 3.7H15"/></symbol>
-    <symbol id="i-heimdall" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 1v2"/></symbol>
-  </defs>
-</svg>
-
-<main id="stage">
-  <div class="phone" id="phone">
-    <div class="screen" id="screen">
-
-      <!-- latar per realm (crossfade) + veil gelap/terang -->
-      <div class="bg bg-gold"></div>
-      <div class="bg bg-purple"></div>
-      <div class="bg bg-tartarus"></div>
-      <div class="veil"></div>
-
-      <div class="statusbar"><span id="clock">9:41</span><i class="island"></i><span class="sb-r">●●● ▮</span></div>
-
-      <!-- ========== HOME / SINGGASANA ========== -->
-      <section class="view active" id="view-home" data-tab="home">
-        <header class="appbar glass">
-          <button class="emb" data-open="about" aria-label="About OLF"><img src="assets/emblem.jpg" alt=""></button>
-          <div class="ab-t"><b class="disp">OLYMPUS FORGE</b><button class="badge" data-tab-go="profil">PRIVATE REPO • OLF-00</button></div>
-          <button class="bell" data-open="notif" aria-label="Notifikasi"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button>
-        </header>
-
-        <div class="realm glass" role="tablist" aria-label="Realm">
-          <button data-realm="gold">GOLD</button><button data-realm="purple">PURPLE</button><button data-realm="tartarus">TARTARUS</button>
-        </div>
-
-        <div class="sticky0"><div class="pinbar glass" id="pinbar">
-          <b class="disp">LIAM • Core <span class="core">98%</span></b><span class="pill ok">Healthy</span>
-          <button class="cta xs" data-open="approval">APPROVAL <span class="cnt">3</span></button>
-        </div></div>
-
-        <article class="card ruler" id="ruler">
-          <img class="fig" src="assets/figure.jpg" alt="Figur penguasa" data-par="0.18">
-          <div class="rt">
-            <small class="eyebrow">OWNER &amp; CEO</small>
-            <h2 class="disp">LIAM (OLF-00)</h2>
-            <small class="gl">SUPREME RULER</small>
-            <div class="row"><button class="linkish" data-open="health">Core health <b class="core">98%</b></button><span class="pill ok">Healthy</span></div>
-            <small class="mu">Athena / COO • Connected (Demo)</small>
-            <button class="cta" data-open="approval">QUICK APPROVAL <b class="cnt">3</b></button>
-          </div>
-        </article>
-
-        <div class="grid2">
-          <button class="card sm u-ares" data-tab-go="divisi" data-unit="ares"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-ares"/></svg><b class="un">ARES</b></span><span class="pill wn" data-ares-pill>Paused</span></div><small>Trading • Liamvtrade</small><div class="mini"><span>▶ Play</span><span>❚❚ Pause</span></div></button>
-          <button class="card sm u-apollo" data-tab-go="divisi" data-unit="apollo"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-apollo"/></svg><b class="un">APOLLO</b></span><span class="pill in">Review</span></div><small>Hook 08 • Clip 03</small><div class="mini"><span>Preview</span></div></button>
-          <button class="card sm u-odin" data-tab-go="divisi" data-unit="odin"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-odin"/></svg><b class="un">ODIN</b></span><span class="pill ok">Ready</span></div><small>Brief 04 • Web 02</small><div class="mini"><span>Deliverable Check</span></div></button>
-          <button class="card sm u-plutus" data-tab-go="kas"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-plutus"/></svg><b class="un">PLUTUS</b></span><span class="pill ok">Healthy</span></div><small>API quota <span class="quota-pct">62</span>%</small><div class="bar"><i class="quota-bar"></i></div><small class="mu">Risk Shield • Healthy</small></button>
-        </div>
-
-        <div class="sec glass"><span>ACTIVITY</span><span class="hint">‹ geser ›</span></div>
-        <div class="hscroll chips" id="activity">
-          <button class="chip" data-open="approval"><b>Approval</b><small>Brief Apollo • 09:30</small></button>
-          <button class="chip" data-tab-go="divisi"><b>Ares</b><small>Sesi dijeda • 09:12</small></button>
-          <button class="chip" data-tab-go="kas"><b>Heimdall</b><small>Scan • 09:35</small></button>
-          <button class="chip" data-open="log"><b>Activity Log</b><small>Lihat semua</small></button>
-        </div>
-        <p class="credit glass">OLYMPUS FORGE AUTONOMOUS SYSTEMS (OLF) • EST. 9 DES 2026 • PRIVATE</p>
-      </section>
-
-      <!-- ========== DIVISI ========== -->
-      <section class="view" id="view-divisi" data-tab="divisi">
-        <header class="appbar glass"><button class="emb" data-open="about"><img src="assets/emblem.jpg" alt=""></button><div class="ab-t"><b class="disp">DIVISI</b><button class="badge" data-tab-go="profil">PRIVATE REPO • OLF-00</button></div><button class="bell" data-open="notif"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button></header>
-        <div class="sec glass"><span>OPERATIONAL UNITS</span><span class="hint">‹ geser ›</span></div>
-        <div class="hscroll units" id="units"></div>
-        <div class="dots" id="unit-dots"><i></i><i></i><i></i></div>
-        <div class="tabs" id="unit-tabs"></div>
-        <article class="card" id="unit-detail"></article>
-        <div class="sec glass"><span>UNIT ACTIVITY</span></div>
-        <article class="card"><small>Latest updates • approvals • deliverables</small><small class="mu">Semua angka = data Demo</small><button class="ghost xs" data-open="log">BUKA ACTIVITY LOG</button></article>
-      </section>
-
-      <!-- ========== KAS ========== -->
-      <section class="view" id="view-kas" data-tab="kas">
-        <header class="appbar glass"><button class="emb" data-open="about"><img src="assets/emblem.jpg" alt=""></button><div class="ab-t"><b class="disp">TREASURY</b><button class="badge" data-tab-go="profil">PRIVATE REPO • OLF-00</button></div><button class="bell" data-open="notif"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button></header>
-        <article class="card pin u-plutus">
-          <div class="h"><span class="hl"><svg class="ic sg"><use href="#i-plutus"/></svg><b class="un">API TOKEN QUOTA</b></span><span class="pill ok" id="quota-status">Normal</span></div>
-          <div class="big"><span id="quota-pct">62</span>% <small><span id="quota-used">6,200</span> / <span id="quota-limit">10,000</span></small></div>
-          <div class="bar"><i class="quota-bar"></i></div>
-          <small class="mu">Estimasi reset 18 hari • PINNED</small>
-          <div class="row2"><button class="ghost xs" data-open="usage">USAGE DETAIL</button><button class="cta xs" data-open="limit">SET LIMIT</button></div>
-        </article>
-        <article class="card u-plutus"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-plutus"/></svg><b class="un">CASH FLOW • DEMO</b></span></div>
-          <div class="three"><div><small>Income</small><b>Rp 18.4 jt</b></div><div><small>Expenses</small><b>Rp 6.2 jt</b></div><div><small>Net</small><b>Rp 12.2 jt</b></div></div></article>
-        <article class="card"><div class="h"><b>BUDGET CONTROL</b><span class="pill ok">On track</span></div>
-          <div class="kv"><span>Ares</span><b>72%</b></div><div class="bar"><i data-w="72"></i></div>
-          <div class="kv"><span>Apollo</span><b>54%</b></div><div class="bar"><i data-w="54"></i></div>
-          <div class="kv"><span>Odin</span><b>41%</b></div><div class="bar"><i data-w="41"></i></div></article>
-        <article class="card u-heimdall"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-heimdall"/></svg><b class="un">RISK SHIELD</b></span><span class="pill ok">Healthy</span></div>
-          <small class="mu">Plutus (CFO) • Heimdall (Audit) • scan 09:35</small>
-          <div class="row2"><button class="ghost xs" data-open="audit">AUDIT LOG</button><button class="ghost xs" data-open="export">EXPORT REPORT</button></div></article>
-      </section>
-
-      <!-- ========== SOP ========== -->
-      <section class="view" id="view-sop" data-tab="sop">
-        <header class="appbar glass"><button class="emb" data-open="about"><img src="assets/emblem.jpg" alt=""></button><div class="ab-t"><b class="disp">PIAGAM &amp; SOP</b><button class="badge" data-tab-go="profil">PRIVATE REPO • OLF-00</button></div><button class="bell" data-open="notif"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button></header>
-        <div class="sec glass sticky-sec"><span>OPERATING CHARTER</span><span class="hint">PINNED</span></div>
-        <button class="card row" data-doc="charter"><span class="ico"><svg class="ic"><use href="#i-sop"/></svg></span><span><b>AKTA &amp; CHARTER</b><small>Identity • mandate • leadership</small></span><i class="chev">›</i></button>
-        <button class="card row" data-doc="sop"><span class="ico"><svg class="ic"><use href="#i-sop"/></svg></span><span><b>SOP PER DIVISI</b><small>Ares • Apollo • Odin • Plutus • Heimdall</small></span><i class="chev">›</i></button>
-        <button class="card row" data-doc="risk"><span class="ico"><svg class="ic"><use href="#i-sop"/></svg></span><span><b>RISK LIMITS</b><small>Risk cap • budget cap • approval threshold</small></span><i class="chev">›</i></button>
-        <button class="card row" data-doc="org"><span class="ico"><svg class="ic"><use href="#i-sop"/></svg></span><span><b>ORGANIZATION</b><small>Owner • COO • manajer • auditor</small></span><i class="chev">›</i></button>
-        <article class="card"><div class="h"><b>DOCUMENT VERSION</b><span class="pill in">v01</span></div><small>OLF Charter • v01 • 10 Des 2026</small><button class="cta w" data-toast="Download PDF = interaksi demo (belum ada ekspor nyata)">DOWNLOAD PDF (DEMO)</button></article>
-      </section>
-
-      <!-- ========== PROFIL ========== -->
-      <section class="view" id="view-profil" data-tab="profil">
-        <header class="appbar glass"><button class="emb" data-open="about"><img src="assets/emblem.jpg" alt=""></button><div class="ab-t"><b class="disp">OWNER</b><button class="badge">PRIVATE REPO • OLF-00</button></div><button class="bell" data-open="notif"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button></header>
-        <article class="card prof"><div class="av"><img src="assets/figure.jpg" alt=""></div><div><b class="disp">LIAM (OLF-00)</b><small>Owner &amp; CEO • Supreme Ruler</small><small class="mu">Private project / repo</small></div></article>
-        <div class="sec glass"><span>APPEARANCE • REALM</span></div>
-        <div class="realm-pick" id="realm-pick">
-          <button class="rp rp-gold" data-pick="gold"><span>Gold Kingdom</span><small>Ivory • emas</small></button>
-          <button class="rp rp-purple" data-pick="purple"><span>Purple Kingdom</span><small>Royal violet</small></button>
-          <button class="rp rp-tartarus" data-pick="tartarus"><span>Tartarus</span><small>Obsidian</small></button>
-        </div>
-        <button class="cta w" id="apply-theme">TERAPKAN TEMA</button>
-        <div class="sec glass"><span>PREFERENSI</span></div>
-        <label class="card toggle"><span><b>Reduced motion</b><small>Matikan parallax &amp; animasi</small></span><input type="checkbox" id="pref-motion"></label>
-        <label class="card toggle"><span><b>Notifikasi ringkasan</b><small>Ringkasan harian, bukan tiap event</small></span><input type="checkbox" id="pref-notif" checked></label>
-        <button class="card row" data-open="security"><span><b>Security &amp; Access</b><small>Sesi • perangkat • izin</small></span><i class="chev">›</i></button>
-        <button class="card row" data-open="log"><span><b>Activity Log</b><small>Aksi Owner • perubahan sistem</small></span><i class="chev">›</i></button>
-        <button class="card row" data-open="about"><span><b>About OLF</b><small>Versi • build • privasi • credit</small></span><i class="chev">›</i></button>
-        <button class="cta w" id="save-prefs">SIMPAN PREFERENSI</button>
-      </section>
-
-      <!-- ========== DOCK iOS ========== -->
-      <nav class="dock" id="dock" aria-label="Navigasi utama">
-        <i class="dock-pill" id="dock-pill"></i>
-        <button data-tab-go="home" class="on"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
-        <button data-tab-go="divisi"><svg class="ic"><use href="#i-divisi"/></svg><span>Divisi</span></button>
-        <button data-tab-go="kas"><svg class="ic"><use href="#i-kas"/></svg><span>Kas</span></button>
-        <button data-tab-go="sop"><svg class="ic"><use href="#i-sop"/></svg><span>SOP</span></button>
-        <button data-tab-go="profil"><svg class="ic"><use href="#i-profil"/></svg><span>Profil</span></button>
-      </nav>
-      <div class="home-ind"></div>
-
-      <!-- bottom sheet + toast -->
-      <div class="scrim" id="scrim"></div>
-      <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheet-body"></div></div>
-      <div class="toast" id="toast" role="status"></div>
-    </div>
-  </div>
-  <p class="foot">OLF-00 • Prototype • semua angka = data Demo • tidak terhubung ke backend</p>
-</main>
-
-<script src="app.js"></script>
-</body>
-</html>
+<link rel="icon" href="assets/emblem.jpg">
+<title>OLYMPUS FORGE AUTONOMOUS SYSTEMS (OLF-00)</title>
+<meta name="claude:search" content="Aplikasi command center mobile-first OLYMPUS FORGE (OLF-00) dengan 8 layar dan 3 tema realm (Gold, Purple, Tartarus). Pengguna berpindah layar lewat dock iOS, mengganti realm, menjalankan alur konfirmasi aksi berisiko dan melihat receipt demo. Tampilan kaca 3D dengan tipografi kinetik dan partikel. Semua angka adalah data demo.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ok:#2fa36b;--warn:#d9a21b;--bad:#d9483b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font:14px Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);display:flex;justify-content:center;transition:background .6s,color .6s}
+body[data-realm=gold]{--bg:#F8F7F2;--bg2:#fff;--card:rgba(255,255,255,.74);--tx:#24232A;--mut:#6d6a72;--ac:#B89550;--onac:#fff;--bd:rgba(184,149,80,.45);--sh:rgba(120,90,30,.35);--rim:#fff;--pc:184,149,80;--g1:#f3e3b8}
+body[data-realm=purple]{--bg:#241538;--bg2:#392052;--card:rgba(57,32,82,.62);--tx:#F8F5FF;--mut:#C8B4E8;--ac:#8056B8;--onac:#fff;--bd:rgba(200,180,232,.4);--sh:rgba(0,0,0,.6);--rim:rgba(200,180,232,.3);--pc:200,180,232;--g1:#5a3a8a}
+body[data-realm=tartarus]{--bg:#08090D;--bg2:#111116;--card:rgba(17,17,22,.78);--tx:#EDEBF2;--mut:#9b98a6;--ac:#8056B8;--onac:#EDEBF2;--bd:rgba(128,86,184,.5);--sh:rgba(128,86,184,.35);--rim:rgba(128,86,184,.4);--pc:128,86,184;--g1:#1d1630}
+#app{position:relative;width:100%;max-width:460px;height:100dvh;overflow:hidden;perspective:1200px;transform-style:preserve-3d;background:radial-gradient(120% 60% at 50% 0,var(--g1),transparent 70%),var(--bg);transition:background .6s}
+#bgs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bgl{position:absolute;inset:-30px 0;opacity:0;transition:opacity .9s ease;will-change:transform}
+.bg-gold{background:linear-gradient(180deg,rgba(248,247,242,.30),rgba(248,247,242,.18) 45%,rgba(248,247,242,.5)),url(assets/bg-gold.jpg) center top/cover}
+.bg-purple{background:linear-gradient(180deg,rgba(36,21,56,.40),rgba(36,21,56,.28) 50%,rgba(36,21,56,.55)),url(assets/bg-purple.jpg) center top/cover}
+.bg-tartarus{background:linear-gradient(180deg,rgba(8,9,13,.45),rgba(8,9,13,.3) 50%,rgba(8,9,13,.6)),url(assets/bg-tartarus.jpg) center top/cover}
+body[data-realm=gold] .bg-gold,body[data-realm=purple] .bg-purple,body[data-realm=tartarus] .bg-tartarus{opacity:1}
+.fig img{width:104px;height:100%;min-height:150px;object-fit:cover;object-position:top;display:block}
+.av{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--ac);box-shadow:0 0 14px -2px var(--ac)}
+.emb{width:34px;height:34px;border-radius:9px;display:block;border:1px solid var(--ac)}
+#cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rune{position:absolute;top:30%;left:50%;margin:-150px;opacity:.18;animation:spin 60s linear infinite;pointer-events:none;transition:transform .1s}
+.rune circle,.rune path{fill:none;stroke:var(--ac);stroke-width:1;stroke-dasharray:4 6}
+#scroll{position:absolute;inset:0;overflow-y:auto;padding:0 14px calc(100px + env(safe-area-inset-bottom,0px));transform-style:preserve-3d}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 12px;margin:8px 0;border-radius:20px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(14px)}
+.bar .t{font:600 15px Cinzel,serif;letter-spacing:.12em}.bar small{display:inline-block;font:700 9px Inter;letter-spacing:.1em;border:1px solid var(--ac);border-radius:9px;padding:1px 7px;color:var(--ac)}
+.bar .bell{margin-left:auto;position:relative;width:34px;height:34px;border:0;background:none;color:var(--tx);border-radius:50%}
+.bell i{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--bad)}
+#pin{position:sticky;top:62px;z-index:19;height:0;overflow:visible}
+#pin div{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(14px);opacity:0;transform:translateY(-14px);transition:.25s ease-out;pointer-events:none;font-size:12px}
+#pin.on div{opacity:1;transform:none;pointer-events:auto}
+.scr{display:none}.scr.on{display:block;animation:enter .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translate3d(24px,0,-80px) rotateY(-10deg)}}
+h1{font:700 24px Cinzel,serif;margin:8px 0 12px;letter-spacing:.04em;position:relative}
+h1::after{content:"";display:block;height:2px;width:90px;margin-top:6px;background:linear-gradient(90deg,var(--ac),transparent);animation:sweep 2.4s infinite}
+@keyframes sweep{50%{width:200px;opacity:.5}}
+.kin span{display:inline-block;opacity:0;animation:kin .7s cubic-bezier(.2,.8,.2,1) forwards,glow 3.2s 1s infinite;animation-delay:calc(var(--i)*35ms),calc(1s + var(--i)*80ms)}
+@keyframes kin{from{opacity:0;transform:translate3d(0,.7em,-60px) rotateX(70deg);filter:blur(7px);letter-spacing:.4em}to{opacity:1;transform:none;filter:none}}
+@keyframes glow{50%{text-shadow:0 0 12px var(--ac)}}
+.glass{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:14px;margin-bottom:12px;backdrop-filter:blur(14px);box-shadow:0 14px 28px -14px var(--sh),inset 0 1px 0 var(--rim);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s,box-shadow .3s;transform-style:preserve-3d}
+.glass h3{font:700 11px Inter;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.mut{color:var(--mut);font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+button{font:700 11px Inter;letter-spacing:.08em;color:var(--tx);border:1px solid var(--bd);background:transparent;border-radius:14px;min-height:44px;padding:0 14px;position:relative;overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .2s,background .3s}
+button:active{transform:scale(.93) translateZ(-14px);transition-duration:.08s}
+button:hover{box-shadow:0 0 14px -2px var(--ac)}
+.pri{background:var(--ac);color:var(--onac);border-color:var(--ac)}.dng{color:var(--bad);border-color:var(--bad)}.sm{min-height:30px;padding:0 10px;border-radius:11px}
+.rip{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),transparent 70%);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.pills{display:flex;padding:4px;border-radius:18px;background:var(--card);border:1px solid var(--bd);margin-bottom:12px;gap:2px}
+.pills button{flex:1;border:0;min-height:36px;border-radius:14px}.pills .on,.chip.on,.tab.on{background:var(--ac);color:var(--onac);box-shadow:0 0 16px -2px var(--ac)}
+.chip,.tab{min-height:32px;border-radius:16px;padding:0 12px}
+.st{display:inline-block;font:700 9px Inter;letter-spacing:.1em;padding:3px 8px;border-radius:9px;border:1px solid;animation:pulse 2.6s infinite}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mu{color:var(--mut)}
+@keyframes pulse{50%{box-shadow:0 0 10px -1px currentColor}}
+.ruler{display:flex;gap:12px;padding:0;overflow:hidden}.ruler .fig{width:104px;flex:none;background:linear-gradient(160deg,#1b1240,#3b2468);display:flex;align-items:flex-end;justify-content:center}
+.fig img{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-6px) translateZ(30px)}}
+.ruler .in{padding:12px 12px 12px 0;flex:1}.ruler h2{font:700 20px Cinzel,serif;margin:2px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .glass{margin:0;padding:12px}
+.bartr{height:7px;border-radius:5px;background:rgba(128,128,128,.25);overflow:hidden;margin:6px 0}.bartr i{display:block;height:100%;background:var(--ac);border-radius:5px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.strip,.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.strip>.glass{flex:0 0 140px;scroll-snap-align:start;margin:0}.car>.glass{flex:0 0 86%;scroll-snap-align:start;margin:0}
+.dots{display:flex;justify-content:center;gap:6px;margin:8px 0}.dots i{width:7px;height:7px;border-radius:4px;background:var(--mut);opacity:.4;transition:.3s}.dots i.on{width:20px;background:var(--ac);opacity:1}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.item{width:100%;text-align:left;display:block;margin-bottom:10px;padding:12px;border-radius:18px;font-weight:600;font-size:13px;letter-spacing:.02em;background:var(--card)}
+.item small{display:block;font-weight:400;color:var(--mut);margin-top:3px;letter-spacing:0}.item .dt{display:none;margin-top:8px;font-weight:400;font-size:12px;line-height:1.5;white-space:normal}.item.open .dt{display:block;animation:enter .4s}
+.stick{position:sticky;top:62px;z-index:10}
+.u-ares{--c:#C06A3B;font-family:Anton}.u-apollo{--c:#F0C75E;font:italic 600 18px 'Cormorant Garamond',serif}.u-odin{--c:#5C8DD6;font-family:Cinzel,serif}.u-plutus{--c:#2A9DB0}.u-heimdall{--c:#AEB9C9}
+.kc{border-top:3px solid var(--c)}.kc .nm{font-size:22px;color:var(--c);letter-spacing:.05em}
+.sig{width:40px;height:40px;border-radius:50%;border:1px solid var(--c);display:flex;align-items:center;justify-content:center;color:var(--c);box-shadow:0 0 14px -2px var(--c);animation:pulse 3s infinite;margin-bottom:6px}
+#dock{position:absolute;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;justify-content:space-around;padding:6px;border-radius:30px;background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(18px);box-shadow:0 18px 30px -12px var(--sh)}
+#dock button{border:0;flex-direction:column;display:flex;align-items:center;justify-content:center;gap:2px;min-width:58px;min-height:52px;border-radius:26px;font-size:10px;letter-spacing:.02em}
+#dock .on{background:var(--ac);color:var(--onac);transform:translateY(-6px) translateZ(20px);box-shadow:0 10px 18px -6px var(--ac)}
+#bk{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.5);display:none;align-items:flex-end}#bk.on{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+#sheet{width:100%;max-height:85%;overflow:auto;background:var(--bg2);color:var(--tx);border:1px solid var(--bd);border-radius:24px 24px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));animation:up .45s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(60%) rotateX(20deg);opacity:0}}
+#sheet h3{font:700 18px Cinzel,serif;margin-bottom:10px}#sheet p{margin:10px 0;line-height:1.5}
+.steps{list-style:none;padding:0;display:flex;gap:6px;font-size:10px;margin-bottom:8px}.steps li{flex:1;padding:6px;border-radius:10px;border:1px solid var(--bd);color:var(--mut)}.steps .on{border-color:var(--ac);color:var(--tx);box-shadow:0 0 12px -3px var(--ac)}.steps .dn{background:var(--ac);color:var(--onac)}
+textarea,input[type=number]{width:100%;margin-top:6px;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:13px Inter}
+label{display:block;font-size:12px;margin:8px 0}.chk{display:flex;gap:8px;align-items:center}
+.rc{border:1px dashed var(--ac);border-radius:14px;padding:12px;font:12px/1.6 ui-monospace,monospace}
+#toast{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:50%;z-index:60;transform:translate(-50%,-90px);padding:10px 16px;border-radius:16px;background:var(--bg2);border:1px solid;font-weight:600;font-size:12px;transition:transform .45s cubic-bezier(.34,1.56,.64,1);max-width:90%}#toast.on{transform:translate(-50%,0)}
+.sp8{display:inline-block;width:12px;height:12px;border:2px solid var(--ac);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.stack{height:190px;position:relative;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-28deg);margin:30px 20px 10px}
+.lay{position:absolute;inset:0;border:1px solid var(--ac);border-radius:16px;background:var(--card);display:flex;align-items:flex-end;padding:6px 10px;font-size:11px;font-weight:700;transform:translateZ(calc(var(--i)*var(--d,30px)));transition:transform .4s,box-shadow .3s}
+.lay.hl{box-shadow:0 0 24px var(--ac);background:var(--ac);color:var(--onac)}
+.px{height:110px;position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--bd)}.px b{position:absolute;transition:transform .15s;font-size:11px}
+.sc3{height:120px;overflow:auto;border:1px solid var(--bd);border-radius:12px}.sc3 h4{position:sticky;top:0;background:var(--ac);color:var(--onac);padding:6px 10px;font-size:11px}.sc3 p{padding:10px}
+.cube{height:70px;transition:transform 1s;transform-style:preserve-3d;background:var(--ac);color:var(--onac);border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.rm *,.rm *::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+@media(prefers-reduced-motion:reduce){#app *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.ft{text-align:center;font-size:9px;letter-spacing:.1em;color:var(--mut);padding:10px;margin-bottom:8px;border:1px solid var(--bd);border-radius:14px}
+</style></head>
+<body data-realm="gold">
+<div id="app">
+<div id="bgs"><i class="bgl bg-gold"></i><i class="bgl bg-purple"></i><i class="bgl bg-tartarus"></i></div><canvas id="cv"></canvas>
+<svg class="rune" id="rune" width="300" height="300" viewBox="0 0 300 300"><circle cx="150" cy="150" r="140"/><circle cx="150" cy="150" r="100"/><path d="M150 10L290 150 150 290 10 150Z"/><path d="M150 50L250 150 150 250 50 150Z"/></svg>
+<div id="scroll">
+<div class="bar"><button class="sm" data-go="profil" style="padding:0;min-width:38px;border:0"><img class="emb" src="assets/emblem.jpg" width="34" height="34" alt="OLF"></button><div><div class="t" id="ttl">OLYMPUS FORGE</div><small>PRIVATE REPO • OLF-00</small></div><button class="bell" data-act="bell" aria-label="Notifikasi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></svg><i></i></button></div>
+<div id="pin"><div><b>LIAM</b> • Core 98% <span class="st ok">HEALTHY</span><button class="pri sm" style="margin-left:auto" data-go="interaksi">APPROVAL <span data-pend>3</span></button></div></div>
+<main id="main"></main>
+</div>
+<nav id="dock"></nav>
+<div id="bk"><div id="sheet"></div></div>
+<div id="toast"></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const S={realm:'gold',screen:'home',u:0,tab:'Overview',pend:3,limit:10000,rm:false,st:{ares:'PAUSED',apollo:'REVIEW',odin:'READY'},log:[['09:35','Heimdall','Risk Shield scan selesai'],['09:30','Apollo','Brief Apollo menunggu approval'],['09:12','Ares','Sesi dijeda']]};
+const IC={home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',divisi:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',kas:'M3 7h18v12H3zM3 7l3-3h12v3M16 13h2',sop:'M6 3h9l4 4v14H6zM9 12h7M9 16h7',profil:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'};
+const ic=n=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
+const TT={home:'OLYMPUS FORGE',divisi:'DIVISI',kas:'TREASURY',sop:'PIAGAM & SOP',profil:'OWNER',interaksi:'INTERACTION CENTER',karakter:'KARAKTER',efek:'EFEK'};
+const KS={PAUSED:'warn',REVIEW:'warn',READY:'ok',ONLINE:'ok',KILLED:'bad'};
+const st=(k,t)=>`<span class="st ${t}" data-st="${k}">${t=='mu'?'':''}${k}</span>`;
+const stu=u=>`<span class="st ${KS[S.st[u]]}" data-st="${u}">${S.st[u]}</span>`;
+const now=()=>new Date().toTimeString().slice(0,5);
+const addLog=(a,t)=>{S.log.unshift([now(),a,t]);drawLog()};
+function drawLog(){const h=S.log.slice(0,12).map(l=>`<div class="kv"><span>${l[0]} • ${l[1]}</span><span class="mut">${l[2]}</span></div>`).join('');$$('[data-log]').forEach(e=>e.innerHTML=h);const s=$('#strip');if(s)s.innerHTML=S.log.slice(0,6).map(l=>`<div class="glass"><b>${l[1]}</b><div class="mut">${l[2]} • ${l[0]}</div></div>`).join('')}
+const pills=()=>`<div class="pills">${['gold','purple','tartarus'].map(r=>`<button data-realm="${r}" class="${S.realm==r?'on':''}">${r.toUpperCase()}</button>`).join('')}</div>`;
+const H=t=>`<h1 class="kin" data-t="${t}">${t}</h1>`;
+const unitCard=(u,n,sub)=>`<div class="glass u-${u}"><div class="row sp"><b style="font-size:17px;color:var(--c)">${n}</b>${stu(u)}</div><div class="mut">${sub}</div>`;
+const U=[{k:'ares',n:'ARES',s:'Disiplin di medan pasar',c:'TRADING',code:'OLF-TRD / Liamvtrade',t:'Manajer Ares • Hermes TRD-01 & Thor TRD-02',l:'London / NY • News Gate'},{k:'apollo',n:'APOLLO',s:'Cahaya, irama, cerita',c:'CONTENT',code:'OLF-CNT',t:'Manajer Apollo • Muses CNT-01 & Bragi CNT-02',l:'Hook 08 • Clip 03'},{k:'odin',n:'ODIN',s:'Hikmat dan rune',c:'TASK & JASA DIGITAL',code:'OLF-DIG',t:'Manajer Odin • Mimir DIG-01 & Hephaestus DIG-02',l:'Brief 04 • Web 02'}];
+const TB={ares:{Overview:[['Sesi','London / NY'],['News Gate','Clear'],['Sinyal terakhir','XAUUSD • detail']],Signals:[['XAUUSD','Watch (demo)'],['EURUSD','Netral']],Positions:[['Posisi aktif','0'],['Pending','0']],Logs:[['09:12','Sesi dijeda']],Settings:[['Risk cap','1% / trade'],['Sesi','London / NY']]},apollo:{Overview:[['Hook','08'],['Clip','03'],['Status','Needs Review']],Signals:[['Tren','Riset tren minggu ini']],Positions:[['Draft','5'],['Antrean','3']],Logs:[['09:30','Brief Apollo']],Settings:[['Auto-publish','Nonaktif']]},odin:{Overview:[['Brief','04'],['Web','02'],['Stepper','Draft → Preview → QA → Ready']],Signals:[['Brief Check','Lengkap']],Positions:[['Deliverable','2 siap']],Logs:[['09:05','Brief Ready']],Settings:[['Deliver','Konfirmasi penerima']]}};
+const CH=[['ares','ARES','Dewa Perang','OLF-TRD • Liamvtrade','Manajer Ares • Hermes TRD-01 & Thor TRD-02','Tegas, tajam, cepat.','#C06A3B','Anton','Snap 120 ms; Play/Pause berdenyut; Kill Switch berlapis','M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z'],['apollo','APOLLO','Dewa Cahaya, Musik & Seni','OLF-CNT','Manajer Apollo • Muses CNT-01 & Bragi CNT-02','Hangat, lapang, kreatif.','#F0C75E','Cormorant Garamond Italic','Sapuan cahaya saat Generate Draft','M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3'],['odin','ODIN','Dewa Hikmat Nordik','OLF-DIG','Manajer Odin • Mimir DIG-01 & Hephaestus DIG-02','Dalam, teliti, penuh makna.','#5C8DD6','Cinzel','Kilau rune pada Brief Ready','M9 4v16M9 8l7 4-7 4'],['plutus','PLUTUS','Dewa Kekayaan','OLF-02 • CFO','Anggaran & kuota API','Rapi, tenang, presisi angka.','#2A9DB0','Bonum (serif lebar)','Count-up angka; Set Limit wajib nilai lama vs baru','M12 3v18M16 7H10a3 3 0 000 6h4a3 3 0 010 6H8'],['heimdall','HEIMDALL','Penjaga Bifrost','OLF-03 • Auditor / Risk','Audit & Risk Shield','Waspada, sunyi, objektif.','#AEB9C9','Baskerville kapital','Pulsa mata saat scan; Acknowledge tidak menghapus temuan','M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z']];
+function build(){
+const fig=`<img src="assets/liam.jpg" width="104" height="185" alt="Liam (OLF-00)">`;
+$('#main').innerHTML=`
+<section class="scr" id="s-home">${pills()}
+<div class="glass ruler"><div class="fig">${fig}</div><div class="in"><div class="mut" style="font-size:10px;letter-spacing:.14em">OWNER & CEO</div><h2 class="kin" data-t="LIAM (OLF-00)">LIAM (OLF-00)</h2><div style="font:700 10px Inter;letter-spacing:.12em;color:var(--ac)">SUPREME RULER</div><div class="row sp" style="margin:4px 0">Core health <b data-n="98" data-s="%">98%</b><span class="st ok">HEALTHY</span></div><div class="mut" style="font-size:11px">Athena / COO • Connected (Demo)</div><button class="pri" style="margin-top:8px" data-go="interaksi">QUICK APPROVAL <span class="st" style="padding:1px 7px" data-pend>3</span></button></div></div>
+<div class="grid">${unitCard('ares','ARES','Trading • Liamvtrade')}<div class="row" style="margin-top:8px"><button class="sm" data-act="play">▶ Play</button><button class="sm" data-act="pause">❚❚ Pause</button></div></div>
+${unitCard('apollo','APOLLO','Hook 08 • Clip 03')}<button class="sm" style="margin-top:8px" data-act="preview">Preview</button></div>
+${unitCard('odin','ODIN','Brief 04 • Web 02')}<button class="sm" style="margin-top:8px" data-act="dcheck">Deliverable Check</button></div>
+<div class="glass u-plutus"><div class="row sp"><b style="font-size:17px;color:var(--c)">PLUTUS</b><span class="st ok">HEALTHY</span></div><div class="mut">API quota <b data-quota>62%</b></div><div class="bartr"><i data-bar="62"></i></div><div class="mut" style="font-size:11px">Risk Shield • Healthy</div></div></div>
+<div class="row sp" style="margin:14px 2px 6px"><b class="mut" style="font-size:11px;letter-spacing:.12em">ACTIVITY</b><span class="mut">‹ geser ›</span></div><div class="strip" id="strip"></div>
+<div class="row" style="margin:12px 0"><button class="chip" data-go="interaksi">06 Interaksi</button><button class="chip" data-go="karakter">07 Karakter</button><button class="chip" data-go="efek">08 Efek</button></div>
+<div class="ft">OLYMPUS FORGE AUTONOMOUS SYSTEMS (OLF) • EST. 9 DES 2026 • PRIVATE</div></section>
+<section class="scr" id="s-divisi">${H('Divisi Operasional')}<div class="row sp"><b class="mut" style="font-size:11px;letter-spacing:.12em">OPERATIONAL UNITS</b><span class="mut">‹ geser ›</span></div>
+<div class="car" id="car" style="margin-top:8px">${U.map(u=>`<div class="glass u-${u.k}"><div class="row sp"><b style="font-size:20px;color:var(--c)">${u.n}</b>${stu(u.k)}</div><i class="mut">${u.s}</i><div style="font:700 11px Inter;letter-spacing:.1em;color:var(--ac);margin-top:6px">${u.c}</div><div class="mut">${u.code}</div><div class="mut">${u.t}</div><b style="display:block;margin:6px 0">${u.l}</b><button class="sm" data-act="open">OPEN UNIT ›</button></div>`).join('')}</div>
+<div class="dots" id="dots">${U.map(()=>'<i></i>').join('')}</div>
+<div class="row" style="margin-bottom:10px;overflow-x:auto;flex-wrap:nowrap">${['Overview','Signals','Positions','Logs','Settings'].map(t=>`<button class="tab" data-tab="${t}">${t}</button>`).join('')}</div>
+<div class="glass" id="dpanel"></div>
+<div class="glass"><h3>Unit Activity</h3><div data-log></div><div class="mut">Semua angka = data Demo</div></div></section>
+<section class="scr" id="s-kas">${H('Treasury & Audit')}
+<div class="glass stick u-plutus"><div class="row sp"><h3 style="margin:0">⛁ API TOKEN QUOTA</h3><span class="st ok">NORMAL</span></div><div><b style="font-size:30px" data-quota>62%</b> <span class="mut" data-qd>6,200 / 10,000</span></div><div class="bartr"><i data-bar="62"></i></div><div class="mut">Estimasi reset 18 hari • PINNED</div><div class="row" style="margin-top:8px"><button style="flex:1" data-act="usage">USAGE DETAIL</button><button class="pri" style="flex:1" data-act="limit">SET LIMIT</button></div></div>
+<div class="glass"><h3>Cash Flow (Demo)</h3><div class="row sp"><div><div class="mut">Income</div><b>Rp <span data-n="18.4" data-d="1">18.4</span> jt</b></div><div><div class="mut">Expenses</div><b>Rp <span data-n="6.2" data-d="1">6.2</span> jt</b></div><div><div class="mut">Net</div><b>Rp <span data-n="12.2" data-d="1">12.2</span> jt</b></div></div></div>
+<div class="glass"><div class="row sp"><h3 style="margin:0">Budget Control</h3><span class="st ok">ON TRACK</span></div>${[['Ares',72],['Apollo',54],['Odin',41]].map(b=>`<div class="row sp" style="margin-top:8px"><span>${b[0]}</span><b data-n="${b[1]}" data-s="%">${b[1]}%</b></div><div class="bartr"><i data-bar="${b[1]}"></i></div>`).join('')}</div>
+<div class="glass"><div class="row sp"><h3 style="margin:0">Risk Shield</h3><span class="st ok">HEALTHY</span></div><div class="mut" style="margin:6px 0 10px">Plutus (CFO) • Heimdall (Audit) • scan 09:35</div><div class="row"><button style="flex:1" data-act="audit">AUDIT LOG</button><button style="flex:1" data-act="export">EXPORT REPORT</button></div></div></section>
+<section class="scr" id="s-sop">${H('Piagam & SOP')}<div class="glass stick" style="padding:8px 14px"><h3 style="margin:0">OPERATING CHARTER</h3></div>
+${[['AKTA & CHARTER','Identity • mandate • leadership','Identitas OLF, mandat, dan kepemimpinan: Liam (OLF-00) Owner, Athena (OLF-01) COO. Dokumen resmi tidak diedit role biasa.'],['SOP PER DIVISI','Ares • Apollo • Odin • Plutus • Heimdall','Ares: risk gate & News Gate. Apollo: approve tidak auto-publish. Odin: Deliverable Check wajib. Plutus: Set Limit wajib alasan. Heimdall: acknowledge tidak menghapus temuan.'],['RISK LIMITS','Risk cap • budget cap • approval threshold','Risk cap 1%/trade, budget cap per divisi, approval threshold Owner. Request Change = usulan, bukan edit langsung.'],['ORGANIZATION','Owner • COO • manajer • auditor','Owner Liam → COO Athena → Manajer Ares/Apollo/Odin → tim. CFO Plutus & Auditor Heimdall independen. Perubahan struktur perlu approval.']].map(i=>`<button class="item glass" data-acc>${i[0]}<small>${i[1]}</small><span class="dt">${i[2]}</span></button>`).join('')}
+<div class="glass"><div class="row sp"><h3 style="margin:0">Document Version</h3><span class="st mu">V01</span></div><div class="mut" style="margin:6px 0 10px">OLF Charter • v01 • 10 Des 2026</div><button class="pri" style="width:100%" data-act="pdf">DOWNLOAD PDF (DEMO)</button></div></section>
+<section class="scr" id="s-profil">${H('Owner Profile')}
+<div class="glass row"><img class="av" src="assets/liam.jpg" width="56" height="56" alt="Liam"><div><b class="kin" data-t="LIAM (OLF-00)" style="font:700 16px Cinzel,serif">LIAM (OLF-00)</b><div class="mut">Owner & CEO • Supreme Ruler</div><div class="mut">Private project / repo</div></div></div>
+<div class="mut" style="font-size:11px;letter-spacing:.12em;margin:4px 2px 6px">REALM</div>${pills()}
+${[['Appearance','Realm • wallpaper • text size • motion',`<div class="row sp"><span>Reduced Motion</span><button class="chip" id="rmb" data-act="rm">OFF</button></div><div class="mut" style="margin-top:6px">Preview realm lalu terapkan lewat selector di atas.</div>`],['Security & Access','Sesi • perangkat • izin',`<div class="kv"><span>iPhone 15 • Jakarta</span><button class="sm dng" data-act="revoke">Revoke Session</button></div><div class="kv"><span>MacBook • Chrome</span><button class="sm dng" data-act="revoke">Revoke Session</button></div>`],['Notifications','Kategori • kanal • quiet hours','Approval, Risk, Treasury aktif • Quiet hours 22:00–06:00 (demo)'],['Activity Log','Aksi Owner • perubahan sistem','<div data-log></div>'],['About OLF','Versi • build • privasi • credit','OLF-00 v4.3 • build demo • privat • tidak terhubung backend']].map(i=>`<div class="item glass" data-acc>${i[0]}<small>${i[1]}</small><div class="dt">${i[2]}</div></div>`).join('')}
+<button class="pri" style="width:100%" data-act="save">SIMPAN PREFERENSI</button></section>
+<section class="scr" id="s-interaksi">${H('Pusat Interaksi')}
+<div class="glass"><div class="row sp"><h3 style="margin:0">Safe Action Flow</h3><span class="st warn">WAJIB</span></div><p style="line-height:1.8;margin-top:6px">① Review item / scope<br>② Konfirmasi izin & dampak<br>③ Konfirmasi aksi • terima receipt</p></div>
+<div class="glass"><div class="row sp"><h3 style="margin:0">Trading Controls</h3><span class="st mu">DEMO</span></div><div class="mut" style="margin:6px 0 10px">Play • risk gate + cek koneksi<br>Kill Switch • re-auth + alasan</div><div class="row"><button class="pri" style="flex:1" data-act="play">SIMULASI PLAY</button><button class="dng" data-act="kill">KILL SWITCH</button></div></div>
+<div class="glass"><div class="row sp"><h3 style="margin:0">Approval Workflow</h3><span class="st warn"><span data-pend>3</span> PENDING</span></div><div class="mut" style="margin:6px 0 10px">Reject • alasan wajib • Revisi • catatan wajib</div><div class="row"><button class="pri" style="flex:1" data-act="approve">APPROVE</button><button style="flex:1" data-act="reject">REJECT</button><button style="flex:1" data-act="revisi">REVISI</button></div></div>
+<div class="glass"><h3>System Feedback</h3><div class="row">${['IDLE','LOADING','SUCCESS','WARNING','ERROR'].map(f=>`<button class="chip" data-fb="${f}">${f}</button>`).join('')}</div></div></section>
+<section class="scr" id="s-karakter">${H('Karakter Divisi')}<div class="mut" style="margin-bottom:10px">Setiap divisi punya sigil, aksen, font, dan gerak sendiri. Hijau, amber, merah hanya untuk status.</div>
+${CH.map(c=>`<div class="glass kc u-${c[0]}"><div class="sig"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${c[9]}"/></svg></div><div class="nm kin" data-t="${c[1]}">${c[1]}</div><b style="color:var(--c);font-size:12px">${c[2]}</b><div class="mut">${c[3]}</div><div class="mut">${c[4]}</div><p style="margin:6px 0">${c[5]}</p><div class="dt2" hidden><div class="kv"><span>Warna aksen</span><b style="color:${c[6]}">${c[6]}</b></div><div class="kv"><span>Font</span><b>${c[7]}</b></div><div class="kv"><span>Gerak</span><span style="text-align:right;max-width:60%">${c[8]}</span></div></div><button class="sm" data-open style="color:var(--c);border-color:var(--c)">BUKA ›</button></div>`).join('')}</section>
+<section class="scr" id="s-efek">${H('Efek Aplikasi')}
+<div class="glass"><h3>Layer Depth</h3><div class="stack" id="stk">${['L0 Latar 0.3×','L1 Figur 0.6×','L2 Kartu Kaca 1.0×','L3 Dock iOS fixed'].map((l,i)=>`<div class="lay" style="--i:${i}">${l}</div>`).join('')}</div><input type="range" id="dp" min="0" max="60" value="30" style="width:100%;margin-top:30px"><div class="row" style="margin-top:6px">${[0,1,2,3].map(i=>`<button class="chip" data-lay="${i}">L${i}</button>`).join('')}</div></div>
+<div class="glass"><h3>Parallax (gerakkan pointer)</h3><div class="px" id="px"><b style="left:20px;top:20px;opacity:.5">◇ L0 latar 0.3×</b><b style="left:70px;top:50px">◆ L1 figur 0.6×</b><b style="left:140px;top:80px;color:var(--ac)">▣ L2 kartu 1.0×</b></div></div>
+<div class="glass"><h3>Pinned Section</h3><div class="sc3"><h4>PINNED • OPERATING CHARTER</h4><p>Scroll di sini…</p><p>Judul tetap menempel.</p><p>Baris ketiga.</p><p>Baris keempat.</p></div></div>
+<div class="glass"><h3>Horizontal Scroll</h3><div class="strip">${['Ares','Apollo','Odin','Plutus','Heimdall'].map(n=>`<div class="glass">${n}</div>`).join('')}</div></div>
+<div class="glass"><h3>3D Motion</h3><div class="cube" id="cube">OLF-00</div><button class="pri" style="margin-top:10px;width:100%" data-act="spin3d">PUTAR 3D</button></div></section>`;
+$('#dock').innerHTML=['home','divisi','kas','sop','profil'].map(k=>`<button data-go="${k}">${ic(k)}${k=='home'?'Home':k=='divisi'?'Divisi':k=='kas'?'Kas':k=='sop'?'SOP':'Profil'}</button>`).join('');
+}
+function kin(r){$$('.kin',r).forEach(e=>{const t=e.dataset.t;e.setAttribute('aria-label',t);e.innerHTML=[...t].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c==' '?'&nbsp;':c}</span>`).join('')})}
+function count(r){$$('[data-n]',r).forEach(e=>{const n=+e.dataset.n,d=+e.dataset.d||0,s=e.dataset.s||'',t0=performance.now();const f=t=>{const p=S.rm?1:Math.min(1,(t-t0)/1000),v=n*(1-Math.pow(1-p,3));e.textContent=v.toFixed(d)+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});$$('[data-bar]',r).forEach(b=>{b.style.width='0';setTimeout(()=>b.style.width=(b.dataset.bar=='62'?Math.min(100,6200/S.limit*100):b.dataset.bar)+'%',60)})}
+function go(s){S.screen=s;$$('.scr').forEach(e=>e.classList.toggle('on',e.id=='s-'+s));$$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.go==s));$('#scroll').scrollTop=0;$('#ttl').textContent=TT[s];const r=$('#s-'+s);kin(r);count(r);if(s=='divisi'){S.u=0;$('#car').scrollLeft=0;panel()}drawLog();onScroll()}
+function panel(){const u=U[S.u];$('#dpanel').innerHTML=`<div class="row sp"><h3 style="margin:0">${u.n} • ${S.tab}</h3><span class="st mu">DEMO</span></div>${TB[u.k][S.tab].map(r=>`<div class="kv"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}<div class="row" style="margin-top:12px"><button class="pri" style="flex:1" data-act="dplay">▶ PLAY</button><button style="flex:1" data-act="dpause">❚❚ PAUSE</button><button class="dng" style="flex:1" data-act="dkill">KILL</button></div>`;$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab==S.tab));$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i==S.u))}
+function setSt(u,v){S.st[u]=v;$$(`[data-st=${u}]`).forEach(e=>{e.textContent=v;e.className='st '+KS[v]})}
+function setRealm(r){S.realm=r;document.body.dataset.realm=r;$$('[data-realm]').forEach(b=>b.classList.toggle('on',b.dataset.realm==r));addLog('Liam','Realm → '+r.toUpperCase())}
+function toast(k,m){const t=$('#toast');t.style.color=k=='ok'?'var(--ok)':k=='warn'?'var(--warn)':k=='bad'?'var(--bad)':'var(--tx)';t.style.borderColor='currentColor';t.innerHTML=(k=='load'?'<span class="sp8"></span> ':'')+m;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2200)}
+function sheet(h){$('#sheet').innerHTML=h;$('#bk').classList.add('on')}
+const close=()=>$('#bk').classList.remove('on');
+function flow(o){let st=1,val=o.val,rs='';const steps=['Review','Izin & dampak','Konfirmasi'];
+const draw=()=>{const imp=typeof o.impact=='function'?o.impact(val):o.impact;sheet(`<h3>${o.title}</h3><ol class="steps">${steps.map((s,i)=>`<li class="${i+1==st?'on':i<st-1?'dn':''}">${i+1}. ${s}</li>`).join('')}</ol>`+(st==1?`<p>${o.scope}</p>${o.num?`<label>Nilai baru<input type="number" id="nv" value="${val}"></label>`:''}`:st==2?`<p>${imp}</p>${o.need?`<label>${o.need} (wajib)<textarea id="rs" rows="2">${rs}</textarea></label>`:''}${o.reauth?`<label class="chk"><input type="checkbox" id="ra"> Re-auth (demo) saya setujui</label>`:''}`:`<p>Siap menjalankan: <b>${o.title}</b>. Tekan konfirmasi untuk mencatat receipt demo.</p>`)+`<div class="row"><button data-close style="flex:1">BATAL</button><button class="pri" style="flex:1" id="nx">${st==3?'KONFIRMASI':'LANJUT'}</button></div>`);
+$('#nx').onclick=()=>{if(st==1&&o.num){val=+$('#nv').value;if(!(val>0))return $('#sheet').classList.add('shake'),toast('warn','Nilai tidak valid')}
+if(st==2){rs=o.need?$('#rs').value.trim():'';if(o.need&&!rs||o.reauth&&!$('#ra').checked){$('#sheet').classList.remove('shake');void $('#sheet').offsetWidth;$('#sheet').classList.add('shake');return toast('warn','Lengkapi alasan'+(o.reauth?' & re-auth':''))}}
+if(st<3){st++;return draw()}
+$('#nx').innerHTML='<span class="sp8"></span>';setTimeout(()=>{const id='RCP-'+Math.random().toString(36).slice(2,8).toUpperCase();o.done&&o.done(val,rs);addLog(o.actor,o.title+(rs?' — '+rs:''));sheet(`<h3>✓ Receipt Demo</h3><div class="rc">ID: ${id}<br>Aksi: ${o.title}<br>Waktu: ${now()}<br>Aktor: Liam (OLF-00)${rs?'<br>Alasan: '+rs:''}<br>Dicatat ke Activity Log</div><button class="pri" data-close style="width:100%;margin-top:12px">SELESAI</button>`);toast('ok','Berhasil (demo)')},800)}};draw()}
+const ctl={play:()=>flow({title:'Play Trading (Ares)',actor:'Ares',scope:'Akun/environment: Demo • risk gate OK • News Gate Clear • koneksi OK.',impact:'Ares akan mulai membuka posisi baru sesuai SOP. Tidak ada eksekusi nyata.',done:()=>setSt('ares','ONLINE')}),
+pause:()=>flow({title:'Pause Trading (Ares)',actor:'Ares',scope:'Hentikan pembukaan posisi baru.',impact:'Posisi aktif tetap dikelola; tidak ada posisi baru.',done:()=>setSt('ares','PAUSED')}),
+kill:()=>flow({title:'Kill Switch (Ares)',actor:'Heimdall',scope:'Scope: seluruh sesi OLF-TRD.',impact:'Semua aktivitas Ares dihentikan paksa. Tindakan berisiko tinggi.',need:'Alasan Kill Switch',reauth:1,done:()=>setSt('ares','KILLED')}),
+approve:()=>flow({title:'Approve item',actor:'Liam',scope:'Ringkasan keputusan; versi deliverable dicatat.',impact:'Item masuk antrean final, tidak auto-publish.',done:()=>pend()}),
+reject:()=>flow({title:'Reject item',actor:'Liam',scope:'Item akan ditolak.',impact:'Pengaju menerima alasan penolakan.',need:'Alasan penolakan',done:()=>pend()}),
+revisi:()=>flow({title:'Request Changes',actor:'Liam',scope:'Minta revisi ke divisi terkait.',impact:'Item kembali ke Draft.',need:'Catatan revisi',done:()=>pend()}),
+limit:()=>flow({title:'Set Limit API',actor:'Plutus',scope:`Nilai lama: ${S.limit.toLocaleString('en')} token / periode.`,num:1,val:S.limit,impact:v=>`Lama: ${S.limit.toLocaleString('en')} → Baru: ${v.toLocaleString('en')} • periode 30 hari.`,need:'Alasan',done:v=>{S.limit=v;quota()}}),
+revoke:()=>flow({title:'Revoke Session',actor:'Heimdall',scope:'Perangkat terdampak: sesi terpilih akan logout.',impact:'Perangkat harus login ulang.',need:'Alasan',reauth:1})};
+function pend(){S.pend=Math.max(0,S.pend-1);$$('[data-pend]').forEach(e=>e.textContent=S.pend)}
+function quota(){const p=Math.min(100,6200/S.limit*100);$$('[data-quota]').forEach(e=>e.textContent=Math.round(p)+'%');$$('[data-qd]').forEach(e=>e.textContent='6,200 / '+S.limit.toLocaleString('en'));$$('[data-bar="62"]').forEach(b=>b.style.width=p+'%')}
+const A={...ctl,dplay:()=>ctl.play(),dpause:()=>ctl.pause(),dkill:()=>ctl.kill(),
+preview:()=>toast('ok','Preview Apollo (demo)'),dcheck:()=>toast('warn','Deliverable Check: 1 butir belum lengkap'),open:()=>toast('mu','Ruang kerja unit (demo)'),bell:()=>toast('warn','3 approval menunggu'),
+usage:()=>sheet(`<h3>Usage Detail</h3><div class="kv"><span>Provider</span><b>Demo API</b></div><div class="kv"><span>Periode</span><b>30 hari</b></div><div class="kv"><span>Terpakai</span><b>6,200</b></div><div class="kv"><span>Sisa</span><b>${(S.limit-6200).toLocaleString('en')}</b></div><div class="kv"><span>Reset</span><b>18 hari</b></div><button class="pri" data-close style="width:100%;margin-top:12px">TUTUP</button>`),
+audit:()=>sheet(`<h3>Audit Log (read-only)</h3><div data-log></div><button class="pri" data-close style="width:100%;margin-top:12px">TUTUP</button>`)||drawLog(),
+export:()=>sheet(`<h3>Export Report (Demo)</h3><div class="row"><button class="chip on">7 hari</button><button class="chip">30 hari</button><button class="chip">PDF</button><button class="chip">CSV</button></div><button class="pri" style="width:100%;margin-top:14px" data-act="exp2">EXPORT (DEMO)</button>`),exp2:()=>{close();toast('warn','Demo: belum ada ekspor nyata');addLog('Plutus','Export report (demo)')},
+pdf:()=>{toast('warn','Demo: PDF belum diekspor');addLog('Liam','Download PDF (demo)')},save:()=>{toast('ok','Preferensi disimpan (demo)');addLog('Liam','Preferensi disimpan')},
+rm:()=>{S.rm=!S.rm;$('#app').classList.toggle('rm',S.rm);$('#rmb').textContent=S.rm?'ON':'OFF';$('#rmb').classList.toggle('on',S.rm)},spin3d:()=>{const c=$('#cube');c.r=(c.r||0)+180;c.style.transform=`perspective(500px) rotateY(${c.r}deg) rotateX(${c.r/6}deg)`}};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||S.rm)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,s=document.createElement('span');s.className='rip';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);s.onanimationend=()=>s.remove()});
+document.addEventListener('click',e=>{const t=e.target,g=t.closest('[data-go]'),a=t.closest('[data-act]'),r=t.closest('[data-realm]');
+if(t.closest('[data-close]')||t.id=='bk')return close();
+if(r)return setRealm(r.dataset.realm);if(g)return go(g.dataset.go);
+if(a&&A[a.dataset.act])return A[a.dataset.act]();
+const tb=t.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;return panel()}
+const ac=t.closest('[data-acc]');if(ac&&!t.closest('button[data-act]'))return ac.classList.toggle('open');
+const op=t.closest('[data-open]');if(op){const d=op.previousElementSibling;d.hidden=!d.hidden;op.textContent=d.hidden?'BUKA ›':'TUTUP ‹'}
+const fb=t.closest('[data-fb]');if(fb){const m={IDLE:['mu','Idle'],LOADING:['load','Loading…'],SUCCESS:['ok','Success'],WARNING:['warn','Warning'],ERROR:['bad','Error']}[fb.dataset.fb];toast(...m)}
+const ly=t.closest('[data-lay]');if(ly){$$('.lay').forEach((l,i)=>l.classList.toggle('hl',i==ly.dataset.lay))}
+const ch=t.closest('.chip:not([data-fb]):not([data-go]):not([data-lay]):not(#rmb)');if(ch&&ch.closest('#sheet'))$$('.chip',ch.parentNode).forEach(c=>c.classList.toggle('on',c==ch))});
+document.addEventListener('input',e=>{if(e.target.id=='dp')$('#stk').style.setProperty('--d',e.target.value+'px')});
+document.addEventListener('pointermove',e=>{if(S.rm)return;const g=e.target.closest('.glass');if(g&&e.pointerType!='touch'||g&&e.buttons){const r=g.getBoundingClientRect();g.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*10+'deg');g.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*10+'deg')}
+const p=e.target.closest('#px');if(p){const r=p.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5;[...p.children].forEach((b,i)=>b.style.transform=`translateX(${dx*[.3,.6,1][i]*48}px)`)}});
+document.addEventListener('pointerout',e=>{const g=e.target.closest&&e.target.closest('.glass');if(g){g.style.setProperty('--rx','0deg');g.style.setProperty('--ry','0deg')}});
+function onScroll(){const y=$('#scroll').scrollTop;$('#pin').classList.toggle('on',S.screen=='home'&&y>200);$$('.bgl').forEach(b=>b.style.transform=`translateY(${-Math.min(24,y*.3)}px)`);$('#rune').style.transform=`translateY(${-Math.min(24,y*.3)}px)`;$$('.fig img').forEach(f=>f.style.marginBottom=Math.min(24,y*.06)+'px')}
+$('#scroll').addEventListener('scroll',onScroll,{passive:true});
+document.addEventListener('scroll',e=>{if(e.target.id=='car'){const c=e.target,i=Math.round(c.scrollLeft/(c.scrollWidth/U.length));if(i!=S.u){S.u=i;panel()}}},true);
+const cv=$('#cv'),cx=cv.getContext('2d');let P=[];function rs(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;P=Array.from({length:42},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.4,v:Math.random()*.3+.08,a:Math.random()}))}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);if(!S.rm){const c=getComputedStyle(document.body).getPropertyValue('--pc');P.forEach(p=>{p.y-=p.v;p.a+=.01;if(p.y<0)p.y=cv.height;cx.fillStyle=`rgba(${c},${.25+Math.sin(p.a)*.25})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()})}requestAnimationFrame(loop)}
+addEventListener('resize',rs);build();rs();loop();go('home');
+</script></body></html>
