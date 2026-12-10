@@ -1,326 +1,120 @@
-<!DOCTYPE html>
-<html lang="id" data-realm="gold">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OLYMPUS FORGE — Command Center (OLF-00)</title>
-
-  <!-- Google Fonts sesuai OLF-00 Design Specification -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <!-- L0: Parallax Background Layer -->
-  <div class="realm-backdrop" id="realmBackdrop" aria-hidden="true">
-    <div class="realm-bg-image"></div>
-    <div class="realm-bg-overlay"></div>
-  </div>
-
-  <!-- App Container (Mobile-First Frame) -->
-  <div class="app-shell" id="appShell">
-
-    <!-- Top App Bar -->
-    <header class="app-bar glass-surface" id="appBar">
-      <div class="app-bar-left">
-        <button
-          type="button"
-          class="emblem-btn"
-          id="emblemBtn"
-          aria-label="Tentang Olympus Forge"
-          title="About OLF"
-        >
-          <!-- Emblem OLF tanpa teks -->
-          <svg viewBox="0 0 36 36" class="olf-emblem" aria-hidden="true">
-            <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="1.5" />
-            <polygon points="18,4 21,15 32,18 21,21 18,32 15,21 4,18 15,15" fill="currentColor" />
-            <circle cx="18" cy="18" r="3" fill="var(--bg-primary)" />
-          </svg>
-        </button>
-
-        <div class="app-bar-title-group">
-          <h1 class="app-title" id="screenTitle">OLYMPUS FORGE</h1>
-          <span class="repo-badge font-mono">PRIVATE REPO &bull; OLF-00</span>
-        </div>
-      </div>
-
-      <button
-        type="button"
-        class="icon-btn notif-btn"
-        id="notifBtn"
-        aria-label="Notifikasi Sistem"
-      >
-        <svg viewBox="0 0 24 24" class="ui-icon" aria-hidden="true">
-          <path
-            d="M12 3a6 6 0 0 0-6 6v3.586l-1.707 1.707A1 1 0 0 0 5 16h14a1 1 0 0 0 .707-1.707L18 12.586V9a6 6 0 0 0-6-6Zm0 18a3 3 0 0 1-2.83-2h5.66A3 3 0 0 1 12 21Z"
-            fill="currentColor"
-          />
-        </svg>
-        <span class="notif-dot" aria-hidden="true"></span>
-      </button>
-    </header>
-
-    <!-- Main Viewport (8 Layar Sesuai OLF-00 Prototype Index) -->
-    <main class="main-viewport" id="mainViewport">
-
-      <!-- =========================================================
-           01. SINGGASANA / HOME
-      ========================================================== -->
       <section class="screen-view is-active" data-screen="home" data-title="OLYMPUS FORGE">
-        <!-- Global Realm Theme Switcher (Pill Selector) -->
+        <!-- Global Realm Theme Switcher -->
         <div class="realm-switcher glass-surface" role="tablist" aria-label="Pilih Tema Realm">
-          <button
-            type="button"
-            class="realm-pill is-active"
-            data-realm-target="gold"
-            role="tab"
-            aria-selected="true"
-          >
-            GOLD
-          </button>
-          <button
-            type="button"
-            class="realm-pill"
-            data-realm-target="purple"
-            role="tab"
-            aria-selected="false"
-          >
-            PURPLE
-          </button>
-          <button
-            type="button"
-            class="realm-pill"
-            data-realm-target="tartarus"
-            role="tab"
-            aria-selected="false"
-          >
-            TARTARUS
-          </button>
+          <button type="button" class="realm-pill is-active" data-realm-target="gold" role="tab" aria-selected="true">GOLD</button>
+          <button type="button" class="realm-pill" data-realm-target="purple" role="tab" aria-selected="false">PURPLE</button>
+          <button type="button" class="realm-pill" data-realm-target="tartarus" role="tab" aria-selected="false">TARTARUS</button>
         </div>
 
-        <!-- Realm Banner Info -->
-        <div class="realm-banner-strip glass-surface">
-          <div>
-            <span class="realm-kicker" id="activeRealmLabel">GOLD KINGDOM OF ASGARD</span>
-            <p class="realm-desc" id="activeRealmDesc">
-              Mode terang &bull; dominasi ivory/putih dengan aksen emas kerajaan.
-            </p>
-          </div>
-          <span class="status-pill status-online">ONLINE</span>
-        </div>
-
-        <!-- Placeholder Kerangka Layar 01 (Akan diisi di Tahap 2) -->
-        <article class="glass-card skeleton-card">
-          <div class="card-header">
-            <span class="meta-label">01 &bull; SINGGASANA (HOME)</span>
-            <span class="status-pill status-online">SHELL READY</span>
-          </div>
-          <h2 class="card-title">Ruler Card &amp; Ringkasan Divisi</h2>
-          <p class="card-body">
-            Slot kerangka untuk <strong>Liam (OLF-00)</strong>, <strong>Athena (OLF-01)</strong>,
-            Quick Approval, kartu ringkasan Ares, Apollo, Odin, Plutus, dan strip Activity.
-          </p>
-        </article>
-
-        <!-- Quick Access ke Layar Pendukung (06, 07, 08) -->
-        <div class="subscreen-links">
-          <button type="button" class="chip-btn" data-nav="interaksi">06 Pusat Interaksi</button>
-          <button type="button" class="chip-btn" data-nav="karakter">07 Karakter Divisi</button>
-          <button type="button" class="chip-btn" data-nav="efek">08 Efek Aplikasi</button>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           02. DIVISI OPERASIONAL
-      ========================================================== -->
-      <section class="screen-view" data-screen="divisi" data-title="DIVISI">
-        <article class="glass-card skeleton-card">
-          <div class="card-header">
-            <span class="meta-label">02 &bull; DIVISI OPERASIONAL</span>
-            <span class="status-pill status-paused">STANDBY</span>
-          </div>
-          <h2 class="card-title">Carousel Unit &amp; Ruang Kerja</h2>
-          <p class="card-body">
-            Slot kerangka untuk <strong>Ares (OLF-TRD)</strong>, <strong>Apollo (OLF-CNT)</strong>,
-            dan <strong>Odin (OLF-DIG)</strong> beserta kontrol unit dan log aktivitas.
-          </p>
-        </article>
-      </section>
-
-      <!-- =========================================================
-           03. TREASURY & AUDIT / KAS
-      ========================================================== -->
-      <section class="screen-view" data-screen="kas" data-title="TREASURY">
-        <article class="glass-card skeleton-card">
-          <div class="card-header">
-            <span class="meta-label">03 &bull; TREASURY &amp; AUDIT</span>
-            <span class="status-pill status-online">HEALTHY</span>
-          </div>
-          <h2 class="card-title">Kuota API, Arus Kas &amp; Risk Shield</h2>
-          <p class="card-body">
-            Slot kerangka untuk <strong>Plutus (OLF-02)</strong> dan <strong>Heimdall (OLF-03)</strong>:
-            API Token Quota (pinned), Cash Flow, Budget Control, dan Audit Log.
-          </p>
-        </article>
-      </section>
-
-      <!-- =========================================================
-           04. PIAGAM & SOP
-      ========================================================== -->
-      <section class="screen-view" data-screen="sop" data-title="PIAGAM & SOP">
-        <article class="glass-card skeleton-card">
-          <div class="card-header">
-            <span class="meta-label">04 &bull; PIAGAM &amp; SOP</span>
-            <span class="font-mono meta-code">V01</span>
-          </div>
-          <h2 class="card-title">Operating Charter &amp; Tata Kelola</h2>
-          <p class="card-body">
-            Slot kerangka untuk Akta &amp; Charter, SOP per Divisi, Risk Limits, dan Struktur Organisasi OLF.
-          </p>
-        </article>
-      </section>
-
-      <!-- =========================================================
-           05. OWNER PROFILE / PROFIL
-      ========================================================== -->
-      <section class="screen-view" data-screen="profil" data-title="OWNER">
-        <article class="glass-card skeleton-card">
-          <div class="card-header">
-            <span class="meta-label">05 &bull; OWNER PROFILE</span>
-            <span class="font-mono meta-code">OLF-00</span>
-          </div>
-          <h2 class="card-title">Pengaturan Realm &amp; Preferensi</h2>
-          <p class="card-body">
-            Kontrol tema global juga tersinkronisasi di sini untuk mengatur tampilan &amp; aksesibilitas gerak.
-          </p>
-
-          <!-- Sinkronisasi Tombol Realm di Profil -->
-          <div class="profile-realm-box">
-            <span class="meta-label">PILIH REALM AKTIF</span>
-            <div class="realm-switcher glass-surface" role="group" aria-label="Pilih Tema Realm di Profil">
-              <button type="button" class="realm-pill is-active" data-realm-target="gold">GOLD</button>
-              <button type="button" class="realm-pill" data-realm-target="purple">PURPLE</button>
-              <button type="button" class="realm-pill" data-realm-target="tartarus">TARTARUS</button>
+        <!-- Ruler Card: Liam (OLF-00) -->
+        <article class="glass-card ruler-card">
+          <div class="ruler-portrait-frame">
+            <div class="ruler-halo">
+              <svg viewBox="0 0 24 24" class="ruler-sigil-svg" aria-hidden="true">
+                <polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5" fill="currentColor" />
+              </svg>
             </div>
+            <span class="ruler-figure-label">OLF-00</span>
+            <span class="ruler-figure-sub">L1 Figur Demo</span>
           </div>
 
-          <label class="toggle-row" for="reducedMotionToggle">
-            <span>Reduced Motion (Matikan Parallax)</span>
-            <input type="checkbox" id="reducedMotionToggle" />
-          </label>
-        </article>
-      </section>
-
-      <!-- =========================================================
-           06. PUSAT INTERAKSI
-      ========================================================== -->
-      <section class="screen-view" data-screen="interaksi" data-title="INTERACTION CENTER">
-        <article class="glass-card skeleton-card">
-          <div class="card-header">
-            <span class="meta-label">06 &bull; PUSAT INTERAKSI</span>
-            <span class="status-pill status-review">DEMO FLOW</span>
+          <div class="ruler-meta-col">
+            <span class="ruler-role-kicker">OWNER &amp; CEO</span>
+            <h2 class="ruler-name">LIAM (OLF-00)</h2>
+            <span class="ruler-title">SUPREME RULER</span>
+            <div class="core-health-row">
+              <span class="core-health-text">Core health <strong>98%</strong></span>
+              <span class="status-pill status-online">HEALTHY</span>
+            </div>
+            <span class="coo-line">Athena / COO &bull; Connected (Demo)</span>
+            <button type="button" class="quick-approval-btn" data-nav="interaksi">
+              <span>QUICK APPROVAL</span>
+              <span class="approval-badge-num">3</span>
+            </button>
           </div>
-          <h2 class="card-title">Safe Action Flow &amp; Simulasi Kontrol</h2>
-          <p class="card-body">
-            Slot kerangka untuk simulasi konfirmasi 3 langkah, Trading Controls, Approval Workflow, dan System Feedback.
-          </p>
-          <button type="button" class="ghost-btn" data-nav="home">&larr; Kembali ke Home</button>
         </article>
-      </section>
 
-      <!-- =========================================================
-           07. KARAKTER DIVISI
-      ========================================================== -->
-      <section class="screen-view" data-screen="karakter" data-title="KARAKTER DIVISI">
-        <article class="glass-card skeleton-card">
-          <div class="card-header">
-            <span class="meta-label">07 &bull; MITOLOGI &amp; WATAK UNIT</span>
-            <span class="font-mono meta-code">5 AGENTS</span>
+        <!-- 2x2 Grid Unit: Ares, Apollo, Odin, Plutus -->
+        <div class="units-grid">
+          <article class="glass-card unit-card">
+            <div class="unit-card-top">
+              <span class="unit-name-wrap">
+                <span class="unit-name">ARES</span>
+              </span>
+              <span class="status-pill status-paused">PAUSED</span>
+            </div>
+            <p class="unit-sub">Trading &bull; Liamvtrade</p>
+            <div class="unit-actions">
+              <button type="button" class="mini-pill-btn" data-nav="interaksi">&#9654; Play</button>
+              <button type="button" class="mini-pill-btn" data-nav="divisi">&#10074;&#10074; Pause</button>
+            </div>
+          </article>
+
+          <article class="glass-card unit-card">
+            <div class="unit-card-top">
+              <span class="unit-name-wrap">
+                <span class="unit-name apollo-italic">APOLLO</span>
+              </span>
+              <span class="status-pill status-review">REVIEW</span>
+            </div>
+            <p class="unit-sub">Hook 08 &bull; Clip 03</p>
+            <div class="unit-actions">
+              <button type="button" class="mini-pill-btn" data-nav="divisi">Preview</button>
+            </div>
+          </article>
+
+          <article class="glass-card unit-card">
+            <div class="unit-card-top">
+              <span class="unit-name-wrap">
+                <span class="unit-name">ODIN</span>
+              </span>
+              <span class="status-pill status-online">READY</span>
+            </div>
+            <p class="unit-sub">Brief 04 &bull; Web 02</p>
+            <div class="unit-actions">
+              <button type="button" class="mini-pill-btn" data-nav="divisi">Deliverable Check</button>
+            </div>
+          </article>
+
+          <article class="glass-card unit-card">
+            <div class="unit-card-top">
+              <span class="unit-name-wrap">
+                <span class="unit-name">PLUTUS</span>
+              </span>
+              <span class="status-pill status-online">HEALTHY</span>
+            </div>
+            <p class="unit-sub">API quota 62%</p>
+            <div class="quota-track" aria-hidden="true">
+              <div class="quota-fill"></div>
+            </div>
+            <p class="unit-sub">Risk Shield &bull; Healthy</p>
+          </article>
+        </div>
+
+        <!-- Activity Horizontal Strip -->
+        <div class="activity-header-bar glass-surface">
+          <span>Activity</span>
+          <span>&lsaquo; geser &rsaquo;</span>
+        </div>
+        <div class="activity-scroll-row">
+          <div class="glass-card activity-item-card">
+            <p class="activity-title">Approval</p>
+            <p class="activity-meta">Brief Apollo &bull; 09:30</p>
           </div>
-          <h2 class="card-title">Identitas Ares, Apollo, Odin, Plutus &amp; Heimdall</h2>
-          <p class="card-body">
-            Slot kerangka untuk sigil, aksen warna unit, font karakter, dan gaya gerak masing-masing manajer divisi.
-          </p>
-          <button type="button" class="ghost-btn" data-nav="home">&larr; Kembali ke Home</button>
-        </article>
-      </section>
-
-      <!-- =========================================================
-           08. EFEK APLIKASI
-      ========================================================== -->
-      <section class="screen-view" data-screen="efek" data-title="EFEK APLIKASI">
-        <article class="glass-card skeleton-card">
-          <div class="card-header">
-            <span class="meta-label">08 &bull; EFEK MOBILE TERPILIH</span>
-            <span class="status-pill status-online">ACTIVE</span>
+          <div class="glass-card activity-item-card">
+            <p class="activity-title">Ares</p>
+            <p class="activity-meta">Sesi dijeda &bull; 09:12</p>
           </div>
-          <h2 class="card-title">Parallax, Pinned Section &amp; Horizontal Scroll</h2>
-          <p class="card-body">
-            Slot kerangka untuk demonstrasi layer kedalaman (L0&ndash;L3), sticky header, dan snap carousel.
-          </p>
-          <button type="button" class="ghost-btn" data-nav="home">&larr; Kembali ke Home</button>
-        </article>
+          <div class="glass-card activity-item-card">
+            <p class="activity-title">Heimdall</p>
+            <p class="activity-meta">Scan aman &bull; 09:35</p>
+          </div>
+        </div>
+
+        <!-- Sub-Screen Access -->
+        <div class="subscreen-links">
+          <button type="button" class="chip-btn" data-nav="interaksi">06 Interaksi</button>
+          <button type="button" class="chip-btn" data-nav="karakter">07 Karakter</button>
+          <button type="button" class="chip-btn" data-nav="efek">08 Efek</button>
+        </div>
       </section>
-
-      <!-- Footer Identitas -->
-      <footer class="app-footer font-mono">
-        OLYMPUS FORGE AUTONOMOUS SYSTEMS (OLF) &bull; EST. 9 DES 2026 &bull; PRIVATE
-      </footer>
-    </main>
-
-    <!-- L3: Fixed iOS Bottom Dock -->
-    <nav class="ios-dock glass-surface" aria-label="Navigasi Utama">
-      <button type="button" class="dock-item is-active" data-nav="home" aria-current="page">
-        <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
-          <path d="M12 3.172 3 10.5V20a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1v-9.5l-9-7.328Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-        </svg>
-        <span class="dock-label">Home</span>
-      </button>
-
-      <button type="button" class="dock-item" data-nav="divisi">
-        <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
-          <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-        </svg>
-        <span class="dock-label">Divisi</span>
-      </button>
-
-      <button type="button" class="dock-item" data-nav="kas">
-        <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
-          <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.8" />
-        </svg>
-        <span class="dock-label">Kas</span>
-      </button>
-
-      <button type="button" class="dock-item" data-nav="sop">
-        <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
-          <path d="M6 3.5h9l3.5 3.5V20a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5Z" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <line x1="8.5" y1="11" x2="15.5" y2="11" stroke="currentColor" stroke-width="1.6" />
-          <line x1="8.5" y1="15" x2="13.5" y2="15" stroke="currentColor" stroke-width="1.6" />
-        </svg>
-        <span class="dock-label">SOP</span>
-      </button>
-
-      <button type="button" class="dock-item" data-nav="profil">
-        <svg viewBox="0 0 24 24" class="dock-icon" aria-hidden="true">
-          <circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-          <path d="M5 19.5c1.5-3.2 4-4.5 7-4.5s5.5 1.3 7 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-        </svg>
-        <span class="dock-label">Profil</span>
-      </button>
-
-      <div class="ios-home-indicator" aria-hidden="true"></div>
-    </nav>
-  </div>
-
-  <script src="app.js"></script>
-</body>
-</html>
