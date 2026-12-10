@@ -1,120 +1,177 @@
-      <section class="screen-view is-active" data-screen="home" data-title="OLYMPUS FORGE">
-        <!-- Global Realm Theme Switcher -->
-        <div class="realm-switcher glass-surface" role="tablist" aria-label="Pilih Tema Realm">
-          <button type="button" class="realm-pill is-active" data-realm-target="gold" role="tab" aria-selected="true">GOLD</button>
-          <button type="button" class="realm-pill" data-realm-target="purple" role="tab" aria-selected="false">PURPLE</button>
-          <button type="button" class="realm-pill" data-realm-target="tartarus" role="tab" aria-selected="false">TARTARUS</button>
+<!DOCTYPE html>
+<html lang="id" data-theme="gold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F7F2" id="meta-theme">
+<title>Olympus Forge • Command Center (OLF-00)</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@500;700;900&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@1,700&family=Anton&family=Uncial+Antiqua&family=Marcellus&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- sprite ikon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-divisi" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+    <symbol id="i-kas" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/></symbol>
+    <symbol id="i-sop" viewBox="0 0 24 24"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/></symbol>
+    <symbol id="i-profil" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-ares" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M12 7v10M9 10h6"/></symbol>
+    <symbol id="i-apollo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="i-odin" viewBox="0 0 24 24"><path d="M8 3v18M8 7l8 5-8 5"/><path d="M16 4v4"/></symbol>
+    <symbol id="i-plutus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M9 9.5h4.2a1.9 1.9 0 0 1 0 3.8H10.8a1.9 1.9 0 0 0 0 3.7H15"/></symbol>
+    <symbol id="i-heimdall" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 1v2"/></symbol>
+  </defs>
+</svg>
+
+<main id="stage">
+  <div class="phone" id="phone">
+    <div class="screen" id="screen">
+
+      <!-- latar per realm (crossfade) + veil gelap/terang -->
+      <div class="bg bg-gold"></div>
+      <div class="bg bg-purple"></div>
+      <div class="bg bg-tartarus"></div>
+      <div class="veil"></div>
+
+      <div class="statusbar"><span id="clock">9:41</span><i class="island"></i><span class="sb-r">●●● ▮</span></div>
+
+      <!-- ========== HOME / SINGGASANA ========== -->
+      <section class="view active" id="view-home" data-tab="home">
+        <header class="appbar glass">
+          <button class="emb" data-open="about" aria-label="About OLF"><img src="assets/emblem.jpg" alt=""></button>
+          <div class="ab-t"><b class="disp">OLYMPUS FORGE</b><button class="badge" data-tab-go="profil">PRIVATE REPO • OLF-00</button></div>
+          <button class="bell" data-open="notif" aria-label="Notifikasi"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button>
+        </header>
+
+        <div class="realm glass" role="tablist" aria-label="Realm">
+          <button data-realm="gold">GOLD</button><button data-realm="purple">PURPLE</button><button data-realm="tartarus">TARTARUS</button>
         </div>
 
-        <!-- Ruler Card: Liam (OLF-00) -->
-        <article class="glass-card ruler-card">
-          <div class="ruler-portrait-frame">
-            <div class="ruler-halo">
-              <svg viewBox="0 0 24 24" class="ruler-sigil-svg" aria-hidden="true">
-                <polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5" fill="currentColor" />
-              </svg>
-            </div>
-            <span class="ruler-figure-label">OLF-00</span>
-            <span class="ruler-figure-sub">L1 Figur Demo</span>
-          </div>
+        <div class="sticky0"><div class="pinbar glass" id="pinbar">
+          <b class="disp">LIAM • Core <span class="core">98%</span></b><span class="pill ok">Healthy</span>
+          <button class="cta xs" data-open="approval">APPROVAL <span class="cnt">3</span></button>
+        </div></div>
 
-          <div class="ruler-meta-col">
-            <span class="ruler-role-kicker">OWNER &amp; CEO</span>
-            <h2 class="ruler-name">LIAM (OLF-00)</h2>
-            <span class="ruler-title">SUPREME RULER</span>
-            <div class="core-health-row">
-              <span class="core-health-text">Core health <strong>98%</strong></span>
-              <span class="status-pill status-online">HEALTHY</span>
-            </div>
-            <span class="coo-line">Athena / COO &bull; Connected (Demo)</span>
-            <button type="button" class="quick-approval-btn" data-nav="interaksi">
-              <span>QUICK APPROVAL</span>
-              <span class="approval-badge-num">3</span>
-            </button>
+        <article class="card ruler" id="ruler">
+          <img class="fig" src="assets/figure.jpg" alt="Figur penguasa" data-par="0.18">
+          <div class="rt">
+            <small class="eyebrow">OWNER &amp; CEO</small>
+            <h2 class="disp">LIAM (OLF-00)</h2>
+            <small class="gl">SUPREME RULER</small>
+            <div class="row"><button class="linkish" data-open="health">Core health <b class="core">98%</b></button><span class="pill ok">Healthy</span></div>
+            <small class="mu">Athena / COO • Connected (Demo)</small>
+            <button class="cta" data-open="approval">QUICK APPROVAL <b class="cnt">3</b></button>
           </div>
         </article>
 
-        <!-- 2x2 Grid Unit: Ares, Apollo, Odin, Plutus -->
-        <div class="units-grid">
-          <article class="glass-card unit-card">
-            <div class="unit-card-top">
-              <span class="unit-name-wrap">
-                <span class="unit-name">ARES</span>
-              </span>
-              <span class="status-pill status-paused">PAUSED</span>
-            </div>
-            <p class="unit-sub">Trading &bull; Liamvtrade</p>
-            <div class="unit-actions">
-              <button type="button" class="mini-pill-btn" data-nav="interaksi">&#9654; Play</button>
-              <button type="button" class="mini-pill-btn" data-nav="divisi">&#10074;&#10074; Pause</button>
-            </div>
-          </article>
-
-          <article class="glass-card unit-card">
-            <div class="unit-card-top">
-              <span class="unit-name-wrap">
-                <span class="unit-name apollo-italic">APOLLO</span>
-              </span>
-              <span class="status-pill status-review">REVIEW</span>
-            </div>
-            <p class="unit-sub">Hook 08 &bull; Clip 03</p>
-            <div class="unit-actions">
-              <button type="button" class="mini-pill-btn" data-nav="divisi">Preview</button>
-            </div>
-          </article>
-
-          <article class="glass-card unit-card">
-            <div class="unit-card-top">
-              <span class="unit-name-wrap">
-                <span class="unit-name">ODIN</span>
-              </span>
-              <span class="status-pill status-online">READY</span>
-            </div>
-            <p class="unit-sub">Brief 04 &bull; Web 02</p>
-            <div class="unit-actions">
-              <button type="button" class="mini-pill-btn" data-nav="divisi">Deliverable Check</button>
-            </div>
-          </article>
-
-          <article class="glass-card unit-card">
-            <div class="unit-card-top">
-              <span class="unit-name-wrap">
-                <span class="unit-name">PLUTUS</span>
-              </span>
-              <span class="status-pill status-online">HEALTHY</span>
-            </div>
-            <p class="unit-sub">API quota 62%</p>
-            <div class="quota-track" aria-hidden="true">
-              <div class="quota-fill"></div>
-            </div>
-            <p class="unit-sub">Risk Shield &bull; Healthy</p>
-          </article>
+        <div class="grid2">
+          <button class="card sm u-ares" data-tab-go="divisi" data-unit="ares"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-ares"/></svg><b class="un">ARES</b></span><span class="pill wn" data-ares-pill>Paused</span></div><small>Trading • Liamvtrade</small><div class="mini"><span>▶ Play</span><span>❚❚ Pause</span></div></button>
+          <button class="card sm u-apollo" data-tab-go="divisi" data-unit="apollo"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-apollo"/></svg><b class="un">APOLLO</b></span><span class="pill in">Review</span></div><small>Hook 08 • Clip 03</small><div class="mini"><span>Preview</span></div></button>
+          <button class="card sm u-odin" data-tab-go="divisi" data-unit="odin"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-odin"/></svg><b class="un">ODIN</b></span><span class="pill ok">Ready</span></div><small>Brief 04 • Web 02</small><div class="mini"><span>Deliverable Check</span></div></button>
+          <button class="card sm u-plutus" data-tab-go="kas"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-plutus"/></svg><b class="un">PLUTUS</b></span><span class="pill ok">Healthy</span></div><small>API quota <span class="quota-pct">62</span>%</small><div class="bar"><i class="quota-bar"></i></div><small class="mu">Risk Shield • Healthy</small></button>
         </div>
 
-        <!-- Activity Horizontal Strip -->
-        <div class="activity-header-bar glass-surface">
-          <span>Activity</span>
-          <span>&lsaquo; geser &rsaquo;</span>
+        <div class="sec glass"><span>ACTIVITY</span><span class="hint">‹ geser ›</span></div>
+        <div class="hscroll chips" id="activity">
+          <button class="chip" data-open="approval"><b>Approval</b><small>Brief Apollo • 09:30</small></button>
+          <button class="chip" data-tab-go="divisi"><b>Ares</b><small>Sesi dijeda • 09:12</small></button>
+          <button class="chip" data-tab-go="kas"><b>Heimdall</b><small>Scan • 09:35</small></button>
+          <button class="chip" data-open="log"><b>Activity Log</b><small>Lihat semua</small></button>
         </div>
-        <div class="activity-scroll-row">
-          <div class="glass-card activity-item-card">
-            <p class="activity-title">Approval</p>
-            <p class="activity-meta">Brief Apollo &bull; 09:30</p>
-          </div>
-          <div class="glass-card activity-item-card">
-            <p class="activity-title">Ares</p>
-            <p class="activity-meta">Sesi dijeda &bull; 09:12</p>
-          </div>
-          <div class="glass-card activity-item-card">
-            <p class="activity-title">Heimdall</p>
-            <p class="activity-meta">Scan aman &bull; 09:35</p>
-          </div>
-        </div>
-
-        <!-- Sub-Screen Access -->
-        <div class="subscreen-links">
-          <button type="button" class="chip-btn" data-nav="interaksi">06 Interaksi</button>
-          <button type="button" class="chip-btn" data-nav="karakter">07 Karakter</button>
-          <button type="button" class="chip-btn" data-nav="efek">08 Efek</button>
-        </div>
+        <p class="credit glass">OLYMPUS FORGE AUTONOMOUS SYSTEMS (OLF) • EST. 9 DES 2026 • PRIVATE</p>
       </section>
+
+      <!-- ========== DIVISI ========== -->
+      <section class="view" id="view-divisi" data-tab="divisi">
+        <header class="appbar glass"><button class="emb" data-open="about"><img src="assets/emblem.jpg" alt=""></button><div class="ab-t"><b class="disp">DIVISI</b><button class="badge" data-tab-go="profil">PRIVATE REPO • OLF-00</button></div><button class="bell" data-open="notif"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button></header>
+        <div class="sec glass"><span>OPERATIONAL UNITS</span><span class="hint">‹ geser ›</span></div>
+        <div class="hscroll units" id="units"></div>
+        <div class="dots" id="unit-dots"><i></i><i></i><i></i></div>
+        <div class="tabs" id="unit-tabs"></div>
+        <article class="card" id="unit-detail"></article>
+        <div class="sec glass"><span>UNIT ACTIVITY</span></div>
+        <article class="card"><small>Latest updates • approvals • deliverables</small><small class="mu">Semua angka = data Demo</small><button class="ghost xs" data-open="log">BUKA ACTIVITY LOG</button></article>
+      </section>
+
+      <!-- ========== KAS ========== -->
+      <section class="view" id="view-kas" data-tab="kas">
+        <header class="appbar glass"><button class="emb" data-open="about"><img src="assets/emblem.jpg" alt=""></button><div class="ab-t"><b class="disp">TREASURY</b><button class="badge" data-tab-go="profil">PRIVATE REPO • OLF-00</button></div><button class="bell" data-open="notif"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button></header>
+        <article class="card pin u-plutus">
+          <div class="h"><span class="hl"><svg class="ic sg"><use href="#i-plutus"/></svg><b class="un">API TOKEN QUOTA</b></span><span class="pill ok" id="quota-status">Normal</span></div>
+          <div class="big"><span id="quota-pct">62</span>% <small><span id="quota-used">6,200</span> / <span id="quota-limit">10,000</span></small></div>
+          <div class="bar"><i class="quota-bar"></i></div>
+          <small class="mu">Estimasi reset 18 hari • PINNED</small>
+          <div class="row2"><button class="ghost xs" data-open="usage">USAGE DETAIL</button><button class="cta xs" data-open="limit">SET LIMIT</button></div>
+        </article>
+        <article class="card u-plutus"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-plutus"/></svg><b class="un">CASH FLOW • DEMO</b></span></div>
+          <div class="three"><div><small>Income</small><b>Rp 18.4 jt</b></div><div><small>Expenses</small><b>Rp 6.2 jt</b></div><div><small>Net</small><b>Rp 12.2 jt</b></div></div></article>
+        <article class="card"><div class="h"><b>BUDGET CONTROL</b><span class="pill ok">On track</span></div>
+          <div class="kv"><span>Ares</span><b>72%</b></div><div class="bar"><i data-w="72"></i></div>
+          <div class="kv"><span>Apollo</span><b>54%</b></div><div class="bar"><i data-w="54"></i></div>
+          <div class="kv"><span>Odin</span><b>41%</b></div><div class="bar"><i data-w="41"></i></div></article>
+        <article class="card u-heimdall"><div class="h"><span class="hl"><svg class="ic sg"><use href="#i-heimdall"/></svg><b class="un">RISK SHIELD</b></span><span class="pill ok">Healthy</span></div>
+          <small class="mu">Plutus (CFO) • Heimdall (Audit) • scan 09:35</small>
+          <div class="row2"><button class="ghost xs" data-open="audit">AUDIT LOG</button><button class="ghost xs" data-open="export">EXPORT REPORT</button></div></article>
+      </section>
+
+      <!-- ========== SOP ========== -->
+      <section class="view" id="view-sop" data-tab="sop">
+        <header class="appbar glass"><button class="emb" data-open="about"><img src="assets/emblem.jpg" alt=""></button><div class="ab-t"><b class="disp">PIAGAM &amp; SOP</b><button class="badge" data-tab-go="profil">PRIVATE REPO • OLF-00</button></div><button class="bell" data-open="notif"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button></header>
+        <div class="sec glass sticky-sec"><span>OPERATING CHARTER</span><span class="hint">PINNED</span></div>
+        <button class="card row" data-doc="charter"><span class="ico"><svg class="ic"><use href="#i-sop"/></svg></span><span><b>AKTA &amp; CHARTER</b><small>Identity • mandate • leadership</small></span><i class="chev">›</i></button>
+        <button class="card row" data-doc="sop"><span class="ico"><svg class="ic"><use href="#i-sop"/></svg></span><span><b>SOP PER DIVISI</b><small>Ares • Apollo • Odin • Plutus • Heimdall</small></span><i class="chev">›</i></button>
+        <button class="card row" data-doc="risk"><span class="ico"><svg class="ic"><use href="#i-sop"/></svg></span><span><b>RISK LIMITS</b><small>Risk cap • budget cap • approval threshold</small></span><i class="chev">›</i></button>
+        <button class="card row" data-doc="org"><span class="ico"><svg class="ic"><use href="#i-sop"/></svg></span><span><b>ORGANIZATION</b><small>Owner • COO • manajer • auditor</small></span><i class="chev">›</i></button>
+        <article class="card"><div class="h"><b>DOCUMENT VERSION</b><span class="pill in">v01</span></div><small>OLF Charter • v01 • 10 Des 2026</small><button class="cta w" data-toast="Download PDF = interaksi demo (belum ada ekspor nyata)">DOWNLOAD PDF (DEMO)</button></article>
+      </section>
+
+      <!-- ========== PROFIL ========== -->
+      <section class="view" id="view-profil" data-tab="profil">
+        <header class="appbar glass"><button class="emb" data-open="about"><img src="assets/emblem.jpg" alt=""></button><div class="ab-t"><b class="disp">OWNER</b><button class="badge">PRIVATE REPO • OLF-00</button></div><button class="bell" data-open="notif"><svg class="ic"><use href="#i-bell"/></svg><i class="dot"></i></button></header>
+        <article class="card prof"><div class="av"><img src="assets/figure.jpg" alt=""></div><div><b class="disp">LIAM (OLF-00)</b><small>Owner &amp; CEO • Supreme Ruler</small><small class="mu">Private project / repo</small></div></article>
+        <div class="sec glass"><span>APPEARANCE • REALM</span></div>
+        <div class="realm-pick" id="realm-pick">
+          <button class="rp rp-gold" data-pick="gold"><span>Gold Kingdom</span><small>Ivory • emas</small></button>
+          <button class="rp rp-purple" data-pick="purple"><span>Purple Kingdom</span><small>Royal violet</small></button>
+          <button class="rp rp-tartarus" data-pick="tartarus"><span>Tartarus</span><small>Obsidian</small></button>
+        </div>
+        <button class="cta w" id="apply-theme">TERAPKAN TEMA</button>
+        <div class="sec glass"><span>PREFERENSI</span></div>
+        <label class="card toggle"><span><b>Reduced motion</b><small>Matikan parallax &amp; animasi</small></span><input type="checkbox" id="pref-motion"></label>
+        <label class="card toggle"><span><b>Notifikasi ringkasan</b><small>Ringkasan harian, bukan tiap event</small></span><input type="checkbox" id="pref-notif" checked></label>
+        <button class="card row" data-open="security"><span><b>Security &amp; Access</b><small>Sesi • perangkat • izin</small></span><i class="chev">›</i></button>
+        <button class="card row" data-open="log"><span><b>Activity Log</b><small>Aksi Owner • perubahan sistem</small></span><i class="chev">›</i></button>
+        <button class="card row" data-open="about"><span><b>About OLF</b><small>Versi • build • privasi • credit</small></span><i class="chev">›</i></button>
+        <button class="cta w" id="save-prefs">SIMPAN PREFERENSI</button>
+      </section>
+
+      <!-- ========== DOCK iOS ========== -->
+      <nav class="dock" id="dock" aria-label="Navigasi utama">
+        <i class="dock-pill" id="dock-pill"></i>
+        <button data-tab-go="home" class="on"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+        <button data-tab-go="divisi"><svg class="ic"><use href="#i-divisi"/></svg><span>Divisi</span></button>
+        <button data-tab-go="kas"><svg class="ic"><use href="#i-kas"/></svg><span>Kas</span></button>
+        <button data-tab-go="sop"><svg class="ic"><use href="#i-sop"/></svg><span>SOP</span></button>
+        <button data-tab-go="profil"><svg class="ic"><use href="#i-profil"/></svg><span>Profil</span></button>
+      </nav>
+      <div class="home-ind"></div>
+
+      <!-- bottom sheet + toast -->
+      <div class="scrim" id="scrim"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheet-body"></div></div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </div>
+  <p class="foot">OLF-00 • Prototype • semua angka = data Demo • tidak terhubung ke backend</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
